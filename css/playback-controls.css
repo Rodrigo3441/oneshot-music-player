@@ -1,0 +1,19 @@
+.playback-controls-section {
+    display: flex;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.playback-spacer-section {
+    flex-basis: 10%;
+}
+
+.playback-speed-section,
+.volume-control-section {
+    flex-basis: 40%;
+}
+
+#music-speed-number,
+#music-volume-number {
+    line-height: 30px;
+}

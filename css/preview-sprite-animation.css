@@ -1,0 +1,27 @@
+.sprites-preview-section {
+    display: flex;
+}
+
+.lamp-container {
+    flex-basis: 33.3%;
+    padding-top: 150px;
+}
+
+.lamp-container img {
+    margin-left: 130px;
+}
+
+.gramophone-container {
+    flex-basis: 30.3%;
+    padding-top: 30px;
+}
+
+.niko-container {
+    flex-basis: 36.3%;
+    display: flex;
+    align-items: flex-end;
+}
+
+.niko-container img {
+    margin-top: auto;
+}

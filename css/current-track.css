@@ -1,0 +1,28 @@
+.current-track-section {
+    text-align: center;
+}
+
+.current-track-spacer-section {
+    flex-basis: 4%;
+}
+
+.track-controls-section {
+    display: flex;
+    padding: 0;
+}
+
+.backward-control-section {
+    flex-basis: 1%;
+}
+
+.track-name-section {
+    flex-basis: 90%;
+    border-top: 2px solid #9665fc;
+    border-bottom: 2px solid #9665fc;
+    line-height: 20px;
+    height: 20px;
+}
+
+.forward-control-section {
+    flex-basis: 1%;
+}
