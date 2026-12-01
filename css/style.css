@@ -51,11 +51,11 @@ img {
 
 #musicname-container {
     width: 544px;
-    /* Ajuste a largura desejada do contêiner */
+    /* Adjust the desired container width */
     overflow: hidden;
-    /* Oculta o conteúdo extra que não couber */
+    /* Hides the extra content that doesn't fit */
     white-space: nowrap;
-    /* Impede a quebra de linha */
+    /* Prevents line breaking */
     text-overflow: ellipsis;
-    /* Adiciona reticências (...) quando o nome não couber na largura */
+    /* Adds ellipsis (...) when the name doesn't fit */
 }
