@@ -1,3 +1,6 @@
+/* 
+playback-controls.css
+*/
 .playback-controls-section {
     display: flex;
     margin-top: 15px;
@@ -13,7 +16,54 @@
     flex-basis: 40%;
 }
 
-#music-speed-number,
-#music-volume-number {
-    line-height: 30px;
+/* speed control for the playback */
+.speed-controls,
+.volume-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
 }
+
+#speed-range,
+#volume-range {
+    appearance: none;
+    width: 176px;
+    background: transparent;
+    margin: 0;
+}
+
+#speed-range {
+    --progress: 50%;
+}
+
+/* Volume control for the playback */
+#volume-range {
+    --progress: 100%;
+}
+
+/* Track */
+#speed-range::-webkit-slider-runnable-track,
+#volume-range::-webkit-slider-runnable-track {
+    height: 6px;
+    border: 2px solid var(--theme-color);
+    background: linear-gradient(
+        to right,
+        var(--theme-color) var(--progress),
+        var(--theme-background) var(--progress)
+    );
+}
+
+/* Thumb (both speed and volume bars) */
+#speed-range::-webkit-slider-thumb,
+#volume-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px;
+    height: 18px;
+    background-color: var(--theme-color);
+    mask: url("../assets/images/buttons/control/progress-ball.png");
+    border: none;
+    margin-top: -8px;
+}
+
+
