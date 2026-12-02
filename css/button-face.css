@@ -1,0 +1,142 @@
+/* 
+    button background section,
+    button mask section and
+    button hover effect
+*/
+.button-background {
+    background-color: var(--theme-background);
+    display: inline-block;
+}
+
+#info-button,
+#minimize-button,
+#close-button,
+#backward-button,
+#forward-button,
+#decrease-speed-button,
+#increase-speed-button,
+#decrease-volume-button,
+#increase-volume-button,
+#add-folder-button,
+#add-song-button,
+#stop-music-button,
+#play-button,
+#pause-button,
+#reset-button,
+#title-bar-icon {
+    width: 48px;
+    height: 48px;
+    background-color: var(--theme-color);
+    mask-repeat: no-repeat;
+    mask-size: contain;
+    mask-position: center;
+}
+
+#info-button:hover,
+#minimize-button:hover,
+#close-button:hover,
+#backward-button:hover,
+#forward-button:hover,
+#decrease-speed-button:hover,
+#increase-speed-button:hover,
+#decrease-volume-button:hover,
+#increase-volume-button:hover,
+#add-folder-button:hover,
+#add-song-button:hover,
+#stop-music-button:hover,
+#play-button:hover,
+#pause-button:hover,
+#reset-button:hover {
+    filter: brightness(0.50);
+}
+
+/* title bar buttons and icons */
+#info-button, 
+#minimize-button,
+#close-button {
+    width: 32px;
+    height: 32px;
+}
+
+#info-button {
+    mask-image: url("../assets/images/buttons/title-bar/info.png");
+}
+
+#minimize-button {
+    mask-image: url("../assets/images/buttons/title-bar/minimize.png");
+}
+
+#close-button {
+    mask-image: url("../assets/images/buttons/title-bar/close.png");
+}
+
+#title-bar-icon {
+    margin-right: 10px;
+    width: 19px;
+    height: 23px;
+    mask-image: url("../assets/images/buttons/title-bar/title-bar-icon.png");
+}
+
+/* control buttons */
+#backward-button, #decrease-speed-button, #decrease-volume-button {
+    mask-image: url("../assets/images/buttons/control/backward.png");
+    width: 24px;
+    height: 24px;
+}
+
+#forward-button, #increase-speed-button, #increase-volume-button {
+    mask-image: url("../assets/images/buttons/control/forward.png");
+    width: 24px;
+    height: 24px;
+}
+
+/* 
+    action buttons
+*/
+#add-folder-button {
+    mask-image: url("../assets/images/buttons/action-buttons/add-folder.png");
+}
+
+#add-song-button {
+    mask-image: url("../assets/images/buttons/action-buttons/add-song.png");
+}
+
+#repeat-button {
+    position: relative;
+    width: 48px;
+    height: 48px;
+}
+
+#stop-music-button {
+    mask-image: url("../assets/images/buttons/action-buttons/stop.png");
+}
+
+#play-button {
+    mask-image: url("../assets/images/buttons/action-buttons/play.png");
+}
+
+#pause-button {
+    mask-image: url("../assets/images/buttons/action-buttons/pause.png");
+}
+
+#reset-button {
+    mask-image: url("../assets/images/buttons/action-buttons/reset.png");
+}
+
+/* 
+repeat button base and label
+*/
+.repeat-button-base {
+    position: absolute;
+    inset: 0;
+    background-color: var(--theme-color);
+    mask: url("../assets/images/buttons/action-buttons/repeat.png") center / contain no-repeat;
+}
+
+#repeat-label {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
