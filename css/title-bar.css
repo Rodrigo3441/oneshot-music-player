@@ -8,13 +8,9 @@
     padding-top: 8px;
 }
 
-.title-bar-name img {
-    margin-right: 10px;
-}
-
 .title-bar-buttons {
     flex-basis: 50%;
     text-align: right;
     padding-top: 4px;
-    padding-right: 3px;
+    padding-right: 4px;
 }
