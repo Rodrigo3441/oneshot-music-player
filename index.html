@@ -3,12 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <title>Music Box</title>
+    <link rel="stylesheet" href="css/themes.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/action-buttons.css">
     <link rel="stylesheet" href="css/title-bar.css">
     <link rel="stylesheet" href="css/preview-sprite-animation.css">
     <link rel="stylesheet" href="css/current-track.css">
     <link rel="stylesheet" href="css/playback-controls.css">
+    <link rel="stylesheet" href="css/button-face.css">
 </head>
 
 <body>
@@ -18,15 +20,23 @@
         <div class="title-bar-section">
             <div class="title-bar-name">
                 <span class="row">
-                    <img src="assets/images/buttons/title-bar/title-bar-icon.gif">Music Box
+                    <div class="button-background">
+                        <div id="title-bar-icon"></div>
+                    </div>Music Box
                 </span>
             </div>
 
             <!--close and minimize buttons -->
             <div class="title-bar-buttons">
-                <img id="info-button" src="assets/images/buttons/title-bar/info.gif">
-                <img id="minimize-button" src="assets/images/buttons/title-bar/minimize.gif">
-                <img id="close-button" src="assets/images/buttons/title-bar/close.gif">
+                <div class="button-background">
+                    <div id="info-button"></div>
+                </div>
+                <div class="button-background">
+                    <div id="minimize-button"></div>
+                </div>
+                <div class="button-background">
+                    <div id="close-button"></div>
+                </div>
             </div>
         </div>
         <hr>
@@ -50,24 +60,23 @@
         <div class="current-track-section">
             Current Track<br>
 
-
             <div class="track-controls-section">
-                <div class="current-track-spacer-section"></div>
-                <div class="backward-control-section">
-                    <img id="backward-button" src="assets/images/buttons/control/backward.gif">
+                <!-- backward button -->
+                <div class="button-background">
+                    <div id="backward-button"></div>
                 </div>
 
+                <!-- track name -->
                 <div class="track-name-section">
                     <div id="track-name-container">
                         <span id="track-name">---</span>
                     </div>
                 </div>
 
-                <div class="forward-control-section">
-                    <img id="forward-button" src="assets/images/buttons/control/forward.gif">
-
+                <!-- forward button -->
+                <div class="button-background">
+                    <div id="forward-button"></div>
                 </div>
-                <div class="current-track-spacer-section"></div>
             </div>
 
         </div>
@@ -79,15 +88,33 @@
             <div class="playback-speed-section">
                 Playback Speed:
                 <span id="music-speed-number">100%</span><br>
-
-                <img id="decrease-speed-button" src="assets/images/buttons/control/backward.gif"><img id="speedbar" src="assets/images/buttons/control/bar50.gif"><img id="increase-speed-button" src="assets/images/buttons/control/forward.gif">
+                
+                <!-- area for speed controls -->
+                <div class="speed-controls">
+                    <div class="button-background">
+                        <div id="decrease-speed-button"></div>
+                    </div>
+                    <input type="range" id="speed-range" min="50" max="150" step="25" value="100">
+                    <div class="button-background">
+                        <div id="increase-speed-button"></div>
+                    </div>
+                </div>
             </div>
 
             <div class="volume-control-section">
                 Volume:
                 <span id="music-volume-number">100%</span><br>
 
-                <img id="decrease-volume-button" src="assets/images/buttons/control/backward.gif"><img id="volumebar" src="assets/images/buttons/control/bar50.gif"><img id="increase-volume-button" src="assets/images/buttons/control/forward.gif">
+                <!-- area for volume controls -->
+                <div class="volume-controls">
+                    <div class="button-background">
+                        <div id="decrease-volume-button"></div>
+                    </div>
+                    <input type="range" id="volume-range" min="0" max="100" step="1" value="100">
+                    <div class="button-background">
+                        <div id="increase-volume-button"></div>
+                    </div>
+                </div>
             </div>
 
             <div class="playback-spacer-section"></div>
@@ -95,25 +122,42 @@
 
         <div class="action-buttons-section">
             <!--add folder button-->
-            <img id="add-folder-button" src="assets/images/buttons/action-buttons/add-folder.gif">
+            <div class="button-background">
+                <div id="add-folder-button"></div>
+            </div>
 
             <!--add song button-->
-            <img id="add-one-button" src="assets/images/buttons/action-buttons/add-song.gif">
+            <div class="button-background">
+                <div id="add-song-button"></div>
+            </div>
 
             <!--repeat button-->
-            <img id="repeat-button" src="assets/images/buttons/action-buttons/repeat-off.gif">
+            <div class="button-background">
+                <div id="repeat-button">
+                    <div class="repeat-button-base"></div>
+                    <img id="repeat-label" src="assets/images/buttons/action-buttons/repeat-off-label.png">
+                </div>
+            </div>
 
             <!--stop button-->
-            <img id="stop-music-button" src="assets/images/buttons/action-buttons/stop.gif">
+            <div class="button-background">
+                <div id="stop-music-button"></div>
+            </div>
 
             <!--play button-->
-            <img id="play-button" src="assets/images/buttons/action-buttons/play.gif">
+            <div class="button-background">
+                <div id="play-button"></div>
+            </div>
 
             <!--pause button-->
-            <img id="pause-button" src="assets/images/buttons/action-buttons/pause.gif">
+            <div class="button-background">
+                <div id="pause-button"></div>
+            </div>
 
             <!--reset button-->
-            <img id="reset-button" src="assets/images/buttons/action-buttons/reset.gif">
+            <div class="button-background">
+                <div id="reset-button"></div>
+            </div>
         </div>
 
     </div>
