@@ -94,7 +94,7 @@
                     <div class="button-background">
                         <div id="decrease-speed-button"></div>
                     </div>
-                    <input type="range" id="speed-range" min="50" max="150" step="25" value="100">
+                    <input type="range" id="speed-range" min="10" max="190" step="1" value="100">
                     <div class="button-background">
                         <div id="increase-speed-button"></div>
                     </div>
@@ -110,7 +110,7 @@
                     <div class="button-background">
                         <div id="decrease-volume-button"></div>
                     </div>
-                    <input type="range" id="volume-range" min="0" max="100" step="1" value="100">
+                    <input type="range" id="volume-range" min="0" max="100" step="5" value="100">
                     <div class="button-background">
                         <div id="increase-volume-button"></div>
                     </div>
@@ -121,12 +121,12 @@
         </div>
 
         <div class="action-buttons-section">
-            <!--add folder button-->
+            <!--select folder button-->
             <div class="button-background">
                 <div id="add-folder-button"></div>
             </div>
 
-            <!--add song button-->
+            <!--select song button-->
             <div class="button-background">
                 <div id="add-song-button"></div>
             </div>
@@ -144,14 +144,9 @@
                 <div id="stop-music-button"></div>
             </div>
 
-            <!--play button-->
+            <!--play/pause button-->
             <div class="button-background">
                 <div id="play-button"></div>
-            </div>
-
-            <!--pause button-->
-            <div class="button-background">
-                <div id="pause-button"></div>
             </div>
 
             <!--reset button-->
@@ -161,5 +156,7 @@
         </div>
 
     </div>
+
+    <script src="js/action-buttons.js" type="module"></script>
 </body>
 </html>
