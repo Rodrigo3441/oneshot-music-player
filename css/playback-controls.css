@@ -1,19 +1,28 @@
 /* 
 playback-controls.css
 */
-.playback-controls-section {
+.playback-controls-section { /* this one*/
     display: flex;
     margin-top: 15px;
     text-align: center;
+    gap: 30px;
+    justify-content: center;
 }
 
-.playback-spacer-section {
-    flex-basis: 10%;
-}
-
-.playback-speed-section,
+.playback-speed-section, /* this one*/
 .volume-control-section {
-    flex-basis: 40%;
+    flex-shrink: 0;
+    width: fit-content;
+    line-height: 24px;
+}
+
+/* 
+    progressbar range element section
+*/
+.progressbar-section {
+    margin-top: 0px;
+    padding: 0 10px 0 10px;
+    text-align: center;
 }
 
 /* speed control for the playback */
@@ -37,14 +46,26 @@ playback-controls.css
     --progress: 50%;
 }
 
-/* Volume control for the playback */
 #volume-range {
     --progress: 100%;
 }
 
+/* progress bar for the track */
+#progressbar-range {
+    appearance: none;
+    width: 100%;
+    background: transparent;
+    margin:0;
+}
+
+#progressbar-range {
+    --progress: 0%
+}
+
 /* Track */
 #speed-range::-webkit-slider-runnable-track,
-#volume-range::-webkit-slider-runnable-track {
+#volume-range::-webkit-slider-runnable-track,
+#progressbar-range::-webkit-slider-runnable-track {
     height: 6px;
     border: 2px solid var(--theme-color);
     background: linear-gradient(
@@ -56,7 +77,8 @@ playback-controls.css
 
 /* Thumb (both speed and volume bars) */
 #speed-range::-webkit-slider-thumb,
-#volume-range::-webkit-slider-thumb {
+#volume-range::-webkit-slider-thumb,
+#progressbar-range::-webkit-slider-thumb {
     appearance: none;
     width: 16px;
     height: 18px;
