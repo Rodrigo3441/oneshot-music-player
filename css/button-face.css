@@ -1,3 +1,11 @@
+button {
+    margin: 0;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    vertical-align: middle;
+}
+
 /* 
     button background section,
     button mask section and
