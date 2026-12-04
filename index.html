@@ -29,13 +29,13 @@
             <!--close and minimize buttons -->
             <div class="title-bar-buttons">
                 <div class="button-background">
-                    <div id="info-button"></div>
+                    <button type="button" id="info-button"></button>
                 </div>
                 <div class="button-background">
-                    <div id="minimize-button"></div>
+                    <button type="button" id="minimize-button"></button>
                 </div>
                 <div class="button-background">
-                    <div id="close-button"></div>
+                    <button type="button" id="close-button"></button>
                 </div>
             </div>
         </div>
@@ -56,14 +56,16 @@
             </div>
         </div>
 
+        <div class="current-track-title">
+            Current track
+        </div>
+
         <!-- current track area -->
         <div class="current-track-section">
-            Current Track<br>
-
             <div class="track-controls-section">
                 <!-- backward button -->
                 <div class="button-background">
-                    <div id="backward-button"></div>
+                    <button type="button" id="backward-button"></button>
                 </div>
 
                 <!-- track name -->
@@ -75,15 +77,14 @@
 
                 <!-- forward button -->
                 <div class="button-background">
-                    <div id="forward-button"></div>
+                    <button type="button" id="forward-button"></button>
                 </div>
             </div>
-
         </div>
 
         <!-- playback controls -->
         <div class="playback-controls-section">
-            <div class="playback-spacer-section"></div>
+            <!-- <div class="playback-spacer-section"></div> -->
 
             <div class="playback-speed-section">
                 Playback Speed:
@@ -92,11 +93,11 @@
                 <!-- area for speed controls -->
                 <div class="speed-controls">
                     <div class="button-background">
-                        <div id="decrease-speed-button"></div>
+                        <button type="button" id="decrease-speed-button"></button>
                     </div>
                     <input type="range" id="speed-range" min="10" max="190" step="1" value="100">
                     <div class="button-background">
-                        <div id="increase-speed-button"></div>
+                        <button type="button" id="increase-speed-button"></button>
                     </div>
                 </div>
             </div>
@@ -108,55 +109,70 @@
                 <!-- area for volume controls -->
                 <div class="volume-controls">
                     <div class="button-background">
-                        <div id="decrease-volume-button"></div>
+                        <button type="button" id="decrease-volume-button"></button>
                     </div>
                     <input type="range" id="volume-range" min="0" max="100" step="5" value="100">
                     <div class="button-background">
-                        <div id="increase-volume-button"></div>
+                        <button type="button" id="increase-volume-button"></button>
                     </div>
                 </div>
             </div>
 
-            <div class="playback-spacer-section"></div>
+            <!-- <div class="playback-spacer-section"></div> -->
         </div>
 
-        <div class="action-buttons-section">
-            <!--select folder button-->
-            <div class="button-background">
-                <div id="add-folder-button"></div>
+
+        <!-- this container conatains elements that should at the very bottom of the player
+         - the progressBar and the action buttons -->
+        <div class="bottom-container-section">
+            <!-- current track time / remaining time -->
+            <div class="track-time-section">
+                <span id="current-track-time">00:00</span> / <span id="total-track-time">00:00</span>
             </div>
 
-            <!--select song button-->
-            <div class="button-background">
-                <div id="add-song-button"></div>
+            <div class="progressbar-section">
+                <input type="range" id="progressbar-range" min="0" max="100000" step="0.01" value="0">
             </div>
 
-            <!--repeat button-->
-            <div class="button-background">
-                <div id="repeat-button">
-                    <div class="repeat-button-base"></div>
-                    <img id="repeat-label" src="assets/images/buttons/action-buttons/repeat-off-label.png">
+            <div class="action-buttons-section">
+                <!--select folder button-->
+                <div class="button-background">
+                    <button type="button" id="add-folder-button"></button>
                 </div>
-            </div>
 
-            <!--stop button-->
-            <div class="button-background">
-                <div id="stop-music-button"></div>
-            </div>
+                <!--select song button-->
+                <div class="button-background">
+                    <button type="button" id="add-song-button"></button>
+                </div>
 
-            <!--play/pause button-->
-            <div class="button-background">
-                <div id="play-button"></div>
-            </div>
+                <!--repeat button-->
+                <div class="button-background">
+                    <div id="repeat-button">
+                        <button type="button" class="repeat-button-base"></button>
+                        <img id="repeat-label" src="assets/images/buttons/action-buttons/repeat-off-label.png">
+                    </div>
+                </div>
 
-            <!--reset button-->
-            <div class="button-background">
-                <div id="reset-button"></div>
+                <!--stop button-->
+                <div class="button-background">
+                    <button type="button" id="stop-music-button"></button>
+                </div>
+
+                <!--play/pause button-->
+                <div class="button-background">
+                    <button type="button" id="play-button"></button>
+                </div>
+
+                <!--reset button-->
+                <div class="button-background">
+                    <button type="button" id="reset-button"></button>
+                </div>
             </div>
         </div>
 
     </div>
 
     <script src="js/action-buttons.js" type="module"></script>
+    <script src="js/title-bar.js"></script>
 </body>
 </html>
