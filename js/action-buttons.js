@@ -40,7 +40,7 @@ const decreaseVolumeButtonElement = document.getElementById("decrease-volume-but
 const increaseSpeedButtonElement = document.getElementById("increase-speed-button");
 const decreaseSpeedButtonElement = document.getElementById("decrease-speed-button");
 
-
+selectFolderButtonElement.addEventListener("click", selectFolderButton);
 selectSongButtonElement.addEventListener("click", selectSongButton);
 playPauseButtonElement.addEventListener("click", playPauseButton);
 stopButtonElement.addEventListener("click", stopButton);
