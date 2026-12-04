@@ -1,22 +1,56 @@
 /* 
+Current track title
+*/
+.current-track-title {
+    text-align: center;
+    width: 100%;
+}
+
+/* 
 Current track section
 */
 .current-track-section {
+    padding: 0 10px 0 10px;
     text-align: center;
+    line-height: 24px;
 }
 
 .track-controls-section {
     display: flex;
     padding: 0;
+    text-align: center;
     align-items: center;
     justify-content: center;
     gap: 0;
 }
 
 .track-name-section {
+    flex: 1;
+    min-width: 0;
     border-top: 2px solid var(--theme-color);
     border-bottom: 2px solid var(--theme-color);
     line-height: 20px;
     height: 20px;
 }
 
+/* 
+    Current track name styling
+*/
+#track-name-container {
+    font-size: 24px;
+    /* Adjust the desired container width */
+    overflow: hidden;
+    /* Hides the extra content that doesn't fit */
+    white-space: nowrap;
+    /* Prevents line breaking */
+    text-overflow: ellipsis;
+    /* Adds ellipsis (...) when the name doesn't fit */
+    padding: 0 15px 0 15px;
+}
+
+/* 
+    playback current time
+*/
+.track-time-section {
+    text-align: center;
+}
