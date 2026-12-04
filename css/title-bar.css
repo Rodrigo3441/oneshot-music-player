@@ -1,6 +1,7 @@
 .title-bar-section {
     display: flex;
     height: 40px;
+    -webkit-app-region: drag;
 }
 
 .title-bar-name {
@@ -8,6 +9,13 @@
     padding-top: 8px;
 }
 
+.title-bar-section button {
+    -webkit-app-region: no-drag;
+}
+
+/* 
+title bar buttons container 
+*/
 .title-bar-buttons {
     flex-basis: 50%;
     text-align: right;
