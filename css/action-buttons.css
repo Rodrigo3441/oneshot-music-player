@@ -1,7 +1,13 @@
 .action-buttons-section {
-    margin-top:15px;
+    margin-top: 10px;
     display:flex;
     justify-content: center; 
     align-items: center;
     gap: 5px;
+    
+}
+
+.bottom-container-section {
+    margin-top: auto;
+    margin-bottom: 10px;
 }
