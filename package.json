@@ -1,0 +1,25 @@
+{
+  "name": "oneshot-music-player",
+  "version": "1.0.0",
+  "description": "A music player originally developed in 2023, now being rebuilt and expanded as a fullstack application. This repository preserves the original implementation and documents the evolution of the project.",
+  "main": "electron/main.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "start": "electron ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rodrigo3441/oneshot-music-player.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Rodrigo3441/oneshot-music-player/issues"
+  },
+  "homepage": "https://github.com/Rodrigo3441/oneshot-music-player#readme",
+  "devDependencies": {
+    "electron": "^45.6.1"
+  }
+}
