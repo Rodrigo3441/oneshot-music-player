@@ -10,6 +10,17 @@ import {
     updateSpeedElements
  } from "./playback-speed.js"
 
+ import {
+    currentTrackTimeText,
+    totalTrackTime,
+    progressbarRangeElement,
+    updateProgressbarElements
+ } from "./playback-progressbar.js"
+
+ import {
+    getFileType
+ } from "./helpers.js"
+
 // buttons that need to be updated
 export const playPauseButtonElement = document.getElementById("play-button");
 
@@ -33,10 +44,32 @@ audio.preservesPitch = false;
 let currentTrackName = null;
 let currentPlaylist = [];
 let currentTrackIndex = -1;
-let canRepeatCurrentSong = false;
 let currentSpeed = 1;
 
+let canRepeatCurrentSong = false;
+
 let currentAudioURL = null;
+
+
+
+audio.addEventListener("timeupdate", () => {
+    currentTrackTimeText.textContent = formatTime(audio.currentTime);
+    totalTrackTime.textContent = formatTime(audio.duration);
+
+    let progress = (audio.currentTime / audio.duration) * Number(progressbarRangeElement.max);
+    progress = Number.isNaN(progress) ? 0 : progress;
+
+    updateProgressbarElements(progress);
+})
+
+progressbarRangeElement.addEventListener("input", () => {
+    if (!Number.isFinite(audio.duration) || audio.duration <= 0) {
+        return;
+    }
+
+    const progress = Number(progressbarRangeElement.value);
+    audio.currentTime = (progress / Number(progressbarRangeElement.max)) * audio.duration;
+});
 
 audio.addEventListener("ended", () => {
     if (canRepeatCurrentSong) {
@@ -52,26 +85,42 @@ audio.addEventListener("ended", () => {
 })
 
 
+function formatTime(time) {
+    if (!Number.isFinite(time)) {
+        return "00:00";
+    }
+
+    const hours = Math.floor(time / 3600);
+    const minutes = Math.floor((time % 3600) / 60);
+    const seconds = Math.floor(time % 60);
+
+    if (hours > 0) {
+        return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+    }
+
+    return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+}
+
 // change the sprites when the audio is playing
 function audioPlaying() {
-    lampImageElement.src = "../assets/images/music-player/lamp-on.gif";
-    gramophoneImageElement.src = "../assets/images/music-player/gramophone-on.gif";
+    lampImageElement.src = "assets/images/music-player/lamp-on.gif";
+    gramophoneImageElement.src = "assets/images/music-player/gramophone-on.gif";
     
     const nikoPossibleElements = [
-        "../assets/images/music-player/niko1-on.gif",
-        "../assets/images/music-player/niko2-on.gif",
-        "../assets/images/music-player/niko3-on.gif"
+        "assets/images/music-player/niko1-on.gif",
+        "assets/images/music-player/niko2-on.gif",
+        "assets/images/music-player/niko3-on.gif"
     ];
 
     nikoImageElement.src = nikoPossibleElements[Math.floor(Math.random() * nikoPossibleElements.length)];
-    playPauseButtonElement.style.maskImage = 'url("../assets/images/buttons/action-buttons/pause.png")'
+    playPauseButtonElement.style.maskImage = 'url("assets/images/buttons/action-buttons/pause.png")'
 }
 
 function audioStopped() {
-    lampImageElement.src = "../assets/images/music-player/lamp-off.gif";
-    gramophoneImageElement.src = "../assets/images/music-player/gramophone-off.gif";
-    nikoImageElement.src = "../assets/images/music-player/niko-off.gif"
-    playPauseButtonElement.style.maskImage = 'url("../assets/images/buttons/action-buttons/play.png")'
+    lampImageElement.src = "assets/images/music-player/lamp-off.gif";
+    gramophoneImageElement.src = "assets/images/music-player/gramophone-off.gif";
+    nikoImageElement.src = "assets/images/music-player/niko-off.gif"
+    playPauseButtonElement.style.maskImage = 'url("assets/images/buttons/action-buttons/play.png")'
 }
 
 function updateAudioSource(selectedTrack){
@@ -113,39 +162,93 @@ function setSpeed(newSpeed) {
     updateSpeedElements(newSpeed);
 }
 
+function startPlayingAfterFirstSongLoad(){
+    if (currentTrackIndex === -1 && currentPlaylist.length > 0) {
+        currentTrackIndex = 0;
+        currentTrackName = currentPlaylist[currentTrackIndex].name;
+        trackNameElement.textContent = currentTrackName;
+
+        playSelectedTrack();
+    }
+}
+
 export function selectSongButton() {
     const fileInput = document.createElement("input");
 
     fileInput.type = "file";
-    fileInput.accept = "audio/*";
+    fileInput.accept = "audio/*,.mid,.midi";
     fileInput.multiple = true;
 
     fileInput.addEventListener("change", () => {
         const selectedFiles = Array.from(fileInput.files);
+
+        const supportedFiles = selectedFiles.filter(file => {
+            return getFileType(file) !== null;
+        });
+
+        const rejectedFiles = selectedFiles.length - supportedFiles.length;
+
+        if (supportedFiles.length === 0) {
+            if (rejectedFiles > 0) {
+                alert("No supported audio files were selected.");
+            }
+            return;
+        }
+
         currentPlaylist.push(...selectedFiles);
 
-        if (currentTrackIndex === -1 && currentPlaylist.length > 0) {
-            currentTrackIndex = 0;
-            currentTrackName = currentPlaylist[currentTrackIndex].name;
-            trackNameElement.textContent = currentTrackName;
-
-            playSelectedTrack();
+        if (rejectedFiles > 0) {
+            alert(`${rejectedFiles} unsupported file(s) were skipped.`);
         }
+
+        startPlayingAfterFirstSongLoad();
     });
 
     fileInput.click(); 
 }
 
 export function selectFolderButton() {
+    const folderInput = document.createElement("input");
+
+    folderInput.type = "file";
+    folderInput.webkitdirectory = true;
+    folderInput.multiple = true;
+
+    folderInput.addEventListener("change", () => {
+        const selectedFiles = Array.from(folderInput.files);
+
+        const supportedFiles = selectedFiles.filter(file => {
+            return getFileType(file) !== null;
+        });
+
+        const rejectedFiles = selectedFiles.length - supportedFiles.length;
+
+        if (supportedFiles.length === 0) {
+            if (rejectedFiles > 0) {
+                alert("No supported audio files were found in this folder.");
+            }
+            return;
+        }
+
+        currentPlaylist.push(...supportedFiles);
+
+        if (rejectedFiles > 0) {
+            alert(`${rejectedFiles} unsupported file(s) were skipped.`);
+        }
+
+        startPlayingAfterFirstSongLoad();
+    })
+
+    folderInput.click();
 }
 
 export function repeatButton() {
     if (canRepeatCurrentSong) {
         canRepeatCurrentSong = false;
-        repeatLabelElement.src = "../assets/images/buttons/action-buttons/repeat-off-label.png";
+        repeatLabelElement.src = "assets/images/buttons/action-buttons/repeat-off-label.png";
     } else {
         canRepeatCurrentSong = true;
-        repeatLabelElement.src = "../assets/images/buttons/action-buttons/repeat-on-label.png";
+        repeatLabelElement.src = "assets/images/buttons/action-buttons/repeat-on-label.png";
     }
 }
 
