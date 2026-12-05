@@ -17,9 +17,8 @@ import {
     updateProgressbarElements
  } from "./playback-progressbar.js"
 
- import {
-    getFileType
- } from "./helpers.js"
+ import { getFileType } from "./helpers.js"
+ import { showError } from "../error-handler.js";
 
 // buttons that need to be updated
 export const playPauseButtonElement = document.getElementById("play-button");
@@ -50,6 +49,7 @@ let canRepeatCurrentSong = false;
 
 let currentAudioURL = null;
 
+let playbackErrorHandled = false;
 
 
 audio.addEventListener("timeupdate", () => {
@@ -60,6 +60,20 @@ audio.addEventListener("timeupdate", () => {
     progress = Number.isNaN(progress) ? 0 : progress;
 
     updateProgressbarElements(progress);
+})
+
+audio.addEventListener("error", () => {
+    handlePlaybackError(audio.error);
+});
+
+volumeRangeElement.addEventListener("input", () => {
+    const newVolume = Number(volumeRangeElement.value);
+    setVolume(newVolume);
+})
+
+speedRangeElement.addEventListener("input", () => {
+    const newSpeed = Number(speedRangeElement.value);
+    setSpeed(newSpeed);
 })
 
 progressbarRangeElement.addEventListener("input", () => {
@@ -74,16 +88,29 @@ progressbarRangeElement.addEventListener("input", () => {
 audio.addEventListener("ended", () => {
     if (canRepeatCurrentSong) {
         audio.currentTime = 0;
-        audio.play();
+        playAudio(false);
     } else if (currentTrackIndex === currentPlaylist.length - 1){
-        audioStopped();
-        audio.pause();
+        stopAudio();
     }  else {
         currentTrackIndex++;
         updateCurrentTrack(currentPlaylist[currentTrackIndex], false); 
     }
 })
 
+function handlePlaybackError(error) {
+    if (playbackErrorHandled) return;
+
+    playbackErrorHandled = true;
+
+    // console.error("Playback failed:", error);
+
+    stopAudio();
+
+    showError(
+        "Playback Error",
+        "The selected file could not be loaded or played."
+    );
+}
 
 function formatTime(time) {
     if (!Number.isFinite(time)) {
@@ -116,7 +143,8 @@ function audioPlaying() {
     playPauseButtonElement.style.maskImage = 'url("assets/images/buttons/action-buttons/pause.png")'
 }
 
-function audioStopped() {
+function stopAudio() {
+    audio.pause();
     lampImageElement.src = "assets/images/music-player/lamp-off.gif";
     gramophoneImageElement.src = "assets/images/music-player/gramophone-off.gif";
     nikoImageElement.src = "assets/images/music-player/niko-off.gif"
@@ -133,6 +161,20 @@ function updateAudioSource(selectedTrack){
     audio.playbackRate = currentSpeed;
 }
 
+function playAudio(updateSprites = true) {
+    audio.play()
+        .then(() => {
+            playbackErrorHandled = false;
+
+            if (updateSprites) {
+                audioPlaying();
+            }
+        })
+        .catch(error => {
+            handlePlaybackError(error);
+        });
+}
+
 function playSelectedTrack() {
     const selectedTrack = currentPlaylist[currentTrackIndex];
     
@@ -141,14 +183,16 @@ function playSelectedTrack() {
     }
 
     updateAudioSource(selectedTrack);
-    audio.play();
-    audioPlaying();
+    playAudio();
 }
 
 function updateCurrentTrack(selectedTrack, isAudioPaused){
+    playbackErrorHandled = false;
     trackNameElement.textContent = selectedTrack.name;
     updateAudioSource(selectedTrack);
-    if (!isAudioPaused) audio.play();
+    if (!isAudioPaused) {
+        playAudio(false);
+    }
 }
 
 function setVolume(newVolume) {
@@ -172,34 +216,32 @@ function startPlayingAfterFirstSongLoad(){
     }
 }
 
+function validateSelectedFiles(files) {
+    const supportedFiles = files.filter(file => getFileType(file) !== null);
+    const rejectedFiles = files.length - supportedFiles.length;
+
+    if (rejectedFiles > 0) {
+        showError(
+            "Unsupported Files",
+            `${rejectedFiles} unsupported file(s) were rejected.`
+        );
+    }
+
+    return supportedFiles;
+}
+
 export function selectSongButton() {
     const fileInput = document.createElement("input");
 
     fileInput.type = "file";
-    fileInput.accept = "audio/*,.mid,.midi";
+    fileInput.accept = "audio/*,.mid,.midi,.mp4";
     fileInput.multiple = true;
 
     fileInput.addEventListener("change", () => {
         const selectedFiles = Array.from(fileInput.files);
+        const supportedFiles = validateSelectedFiles(selectedFiles);
 
-        const supportedFiles = selectedFiles.filter(file => {
-            return getFileType(file) !== null;
-        });
-
-        const rejectedFiles = selectedFiles.length - supportedFiles.length;
-
-        if (supportedFiles.length === 0) {
-            if (rejectedFiles > 0) {
-                alert("No supported audio files were selected.");
-            }
-            return;
-        }
-
-        currentPlaylist.push(...selectedFiles);
-
-        if (rejectedFiles > 0) {
-            alert(`${rejectedFiles} unsupported file(s) were skipped.`);
-        }
+        currentPlaylist.push(...supportedFiles);
 
         startPlayingAfterFirstSongLoad();
     });
@@ -216,25 +258,9 @@ export function selectFolderButton() {
 
     folderInput.addEventListener("change", () => {
         const selectedFiles = Array.from(folderInput.files);
-
-        const supportedFiles = selectedFiles.filter(file => {
-            return getFileType(file) !== null;
-        });
-
-        const rejectedFiles = selectedFiles.length - supportedFiles.length;
-
-        if (supportedFiles.length === 0) {
-            if (rejectedFiles > 0) {
-                alert("No supported audio files were found in this folder.");
-            }
-            return;
-        }
+        const supportedFiles = validateSelectedFiles(selectedFiles);
 
         currentPlaylist.push(...supportedFiles);
-
-        if (rejectedFiles > 0) {
-            alert(`${rejectedFiles} unsupported file(s) were skipped.`);
-        }
 
         startPlayingAfterFirstSongLoad();
     })
@@ -254,8 +280,7 @@ export function repeatButton() {
 
 export function stopButton() {
     audio.currentTime = 0;
-    audio.pause();
-    audioStopped();
+    stopAudio();
 }
 
 export function playPauseButton() {
@@ -264,11 +289,9 @@ export function playPauseButton() {
     }
 
     if (audio.paused) {
-        audio.play();
-        audioPlaying();
+        playAudio();
     } else {
-        audio.pause();
-        audioStopped();
+        stopAudio();
     }
 }
 
@@ -340,10 +363,7 @@ export function decreaseVolumeButton(){
     volumeRangeElement.value = newVolume;
 }
 
-volumeRangeElement.addEventListener("input", () => {
-    const newVolume = Number(volumeRangeElement.value);
-    setVolume(newVolume);
-})
+
 
 // Speed bar functionality
 export function increaseSpeedButton(){
@@ -374,7 +394,3 @@ export function decreaseSpeedButton(){
     speedRangeElement.value = newSpeed;
 }
 
-speedRangeElement.addEventListener("input", () => {
-    const newSpeed = Number(speedRangeElement.value);
-    setSpeed(newSpeed);
-})
