@@ -11,3 +11,13 @@
     margin-top: auto;
     margin-bottom: 10px;
 }
+
+.playlist-button-container {
+    position: absolute;
+    display:flex;
+    justify-content: right; 
+    align-items: center;
+    gap: 5px;
+    bottom: 10px;
+    right: 10px;
+}
