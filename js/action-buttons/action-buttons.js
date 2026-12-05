@@ -12,12 +12,17 @@ import {
     decreaseVolumeButton,
     increaseSpeedButton,
     decreaseSpeedButton
-} from "./track-control.js";
+} from "../player/track-control.js";
 
 // buttons
 import {
     playPauseButtonElement
-} from "./track-control.js";
+} from "../player/track-control.js";
+
+import {
+  playlistButtonElement,
+  togglePlayerPlaylistView
+} from "../playlist/view-control.js"
 
 // Track selection buttons
 const selectFolderButtonElement = document.getElementById("add-folder-button");
@@ -40,6 +45,7 @@ const decreaseVolumeButtonElement = document.getElementById("decrease-volume-but
 const increaseSpeedButtonElement = document.getElementById("increase-speed-button");
 const decreaseSpeedButtonElement = document.getElementById("decrease-speed-button");
 
+playlistButtonElement.addEventListener("click", togglePlayerPlaylistView);
 selectFolderButtonElement.addEventListener("click", selectFolderButton);
 selectSongButtonElement.addEventListener("click", selectSongButton);
 playPauseButtonElement.addEventListener("click", playPauseButton);
