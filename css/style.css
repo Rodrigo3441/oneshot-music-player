@@ -8,12 +8,11 @@
     height: 100%;
     box-sizing: border-box;
     min-width: 640px;
-    min-height: 510px;
+    min-height: 530px;
     background-color: var(--theme-background);  
     color: var(--theme-color);
     border: 6px solid var(--theme-color);
     position: relative;
-    
 }
 
 * {
