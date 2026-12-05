@@ -11,6 +11,8 @@
     <link rel="stylesheet" href="css/current-track.css">
     <link rel="stylesheet" href="css/playback-controls.css">
     <link rel="stylesheet" href="css/button-face.css">
+    <link rel="stylesheet" href="css/playlist.css">
+
 </head>
 
 <body>
@@ -39,91 +41,119 @@
                 </div>
             </div>
         </div>
+
         <hr>
 
-        <!-- sprites preview -->
-        <div class="sprites-preview-section">
-            <div class="lamp-container">
-                <img id="lamp-image" src="assets/images/music-player/lamp-off.gif">
+        <div class="body-section">
+            <div id="main-player-container">
+                <!-- sprites preview -->
+                <div class="sprites-preview-section">
+                    <div class="lamp-container">
+                        <img id="lamp-image" src="assets/images/music-player/lamp-off.gif">
+                    </div>
+
+                    <div class="gramophone-container">
+                        <img id="gramophone-image" src="assets/images/music-player/gramophone-off.gif">
+                    </div>
+
+                    <div class="niko-container">
+                        <img id="niko-image" src="assets/images/music-player/niko-off.gif">
+                    </div>
+                </div>
+
+                <div class="current-track-title">
+                    Current track
+                </div>
+
+                <!-- current track area -->
+                <div class="current-track-section">
+                    <div class="track-controls-section">
+                        <!-- backward button -->
+                        <div class="button-background">
+                            <button type="button" id="backward-button"></button>
+                        </div>
+
+                        <!-- track name -->
+                        <div class="track-name-section">
+                            <div id="track-name-container">
+                                <span id="track-name">---</span>
+                            </div>
+                        </div>
+
+                        <!-- forward button -->
+                        <div class="button-background">
+                            <button type="button" id="forward-button"></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- playback controls -->
+                <div class="playback-controls-section">
+                    <!-- <div class="playback-spacer-section"></div> -->
+
+                    <div class="playback-speed-section">
+                        Playback Speed:
+                        <span id="music-speed-number">100%</span><br>
+                        
+                        <!-- area for speed controls -->
+                        <div class="speed-controls">
+                            <div class="button-background">
+                                <button type="button" id="decrease-speed-button"></button>
+                            </div>
+                            <input type="range" id="speed-range" min="10" max="190" step="1" value="100">
+                            <div class="button-background">
+                                <button type="button" id="increase-speed-button"></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="volume-control-section">
+                        Volume:
+                        <span id="music-volume-number">100%</span><br>
+
+                        <!-- area for volume controls -->
+                        <div class="volume-controls">
+                            <div class="button-background">
+                                <button type="button" id="decrease-volume-button"></button>
+                            </div>
+                            <input type="range" id="volume-range" min="0" max="100" step="5" value="100">
+                            <div class="button-background">
+                                <button type="button" id="increase-volume-button"></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- <div class="playback-spacer-section"></div> -->
+                </div>
             </div>
 
-            <div class="gramophone-container">
-                <img id="gramophone-image" src="assets/images/music-player/gramophone-off.gif">
+            <div id="playlist-container">
+                <div id="playlist-section">
+                    <div id="playlist-library-container">
+                        <div class="playlist-column-title">Library</div>
+                        <!-- area for the saved playlists -->
+                        <div id="library-render-section"></div>
+                    </div>
+                    
+                    <div id="current-playlist-container">
+                        <div class="current-playlist-title">
+                            <div class="playlist-icon">
+
+                            </div>
+                            <div class="playlist-title">
+                                <span id="playlist-name"></span>
+                            </div>
+                        </div>
+                        <!-- area for the current playlist/queue -->
+                        <div id="current-playlist-render-section"></div>
+                    </div>
+                </div>
             </div>
 
-            <div class="niko-container">
-                <img id="niko-image" src="assets/images/music-player/niko-off.gif">
-            </div>
         </div>
-
-        <div class="current-track-title">
-            Current track
-        </div>
-
-        <!-- current track area -->
-        <div class="current-track-section">
-            <div class="track-controls-section">
-                <!-- backward button -->
-                <div class="button-background">
-                    <button type="button" id="backward-button"></button>
-                </div>
-
-                <!-- track name -->
-                <div class="track-name-section">
-                    <div id="track-name-container">
-                        <span id="track-name">---</span>
-                    </div>
-                </div>
-
-                <!-- forward button -->
-                <div class="button-background">
-                    <button type="button" id="forward-button"></button>
-                </div>
-            </div>
-        </div>
-
-        <!-- playback controls -->
-        <div class="playback-controls-section">
-            <!-- <div class="playback-spacer-section"></div> -->
-
-            <div class="playback-speed-section">
-                Playback Speed:
-                <span id="music-speed-number">100%</span><br>
-                
-                <!-- area for speed controls -->
-                <div class="speed-controls">
-                    <div class="button-background">
-                        <button type="button" id="decrease-speed-button"></button>
-                    </div>
-                    <input type="range" id="speed-range" min="10" max="190" step="1" value="100">
-                    <div class="button-background">
-                        <button type="button" id="increase-speed-button"></button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="volume-control-section">
-                Volume:
-                <span id="music-volume-number">100%</span><br>
-
-                <!-- area for volume controls -->
-                <div class="volume-controls">
-                    <div class="button-background">
-                        <button type="button" id="decrease-volume-button"></button>
-                    </div>
-                    <input type="range" id="volume-range" min="0" max="100" step="5" value="100">
-                    <div class="button-background">
-                        <button type="button" id="increase-volume-button"></button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- <div class="playback-spacer-section"></div> -->
-        </div>
-
 
         <!-- this container conatains elements that should at the very bottom of the player
-         - the progressBar and the action buttons -->
+        - the progressBar and the action buttons -->
         <div class="bottom-container-section">
             <!-- current track time / remaining time -->
             <div class="track-time-section">
@@ -170,9 +200,16 @@
             </div>
         </div>
 
+    <!-- absolute elements -->
+    <div class="playlist-button-container">
+        <div class="button-background">
+            <button type="button" id="playlist-button"></button>
+        </div>
+    </div>
+    
     </div>
 
-    <script src="js/action-buttons.js" type="module"></script>
-    <script src="js/title-bar.js"></script>
+    <script src="js/action-buttons/action-buttons.js" type="module"></script>
+    <script src="js/title-bar/title-bar.js"></script>
 </body>
 </html>
