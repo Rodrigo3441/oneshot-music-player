@@ -17,6 +17,10 @@ import {
     updateProgressbarElements
  } from "./playback-progressbar.js"
 
+ import {
+    renderActivePlaylist
+ } from "../playlist/render-current-playlist.js";
+
  import { getFileType } from "./helpers.js"
  import { showError } from "../error-handler.js";
 
@@ -36,12 +40,15 @@ const trackNameElement = document.getElementById("track-name");
 const musicSpeedNumberElement = document.getElementById("music-speed-number");
 const musicVolumeNumberElement = document.getElementById("music-volume-number");
 
+// Drag and drop area
+const activePlaylistContainer = document.getElementById("active-playlist-scroll-container");
+
 
 const audio = new Audio();
 audio.preservesPitch = false;
 
+export let currentPlaylist = [];
 let currentTrackName = null;
-let currentPlaylist = [];
 let currentTrackIndex = -1;
 let currentSpeed = 1;
 
@@ -93,9 +100,14 @@ audio.addEventListener("ended", () => {
         stopAudio();
     }  else {
         currentTrackIndex++;
+        renderActivePlaylist(currentPlaylist, currentTrackIndex);
         updateCurrentTrack(currentPlaylist[currentTrackIndex], false); 
     }
 })
+
+activePlaylistContainer.addEventListener("dragover", (event) => {
+    event.preventDefault();
+});
 
 function handlePlaybackError(error) {
     if (playbackErrorHandled) return;
@@ -209,6 +221,7 @@ function setSpeed(newSpeed) {
 function startPlayingAfterFirstSongLoad(){
     if (currentTrackIndex === -1 && currentPlaylist.length > 0) {
         currentTrackIndex = 0;
+        renderActivePlaylist(currentPlaylist, currentTrackIndex);
         currentTrackName = currentPlaylist[currentTrackIndex].name;
         trackNameElement.textContent = currentTrackName;
 
@@ -243,6 +256,8 @@ export function selectSongButton() {
 
         currentPlaylist.push(...supportedFiles);
 
+        renderActivePlaylist(currentPlaylist, currentTrackIndex);
+
         startPlayingAfterFirstSongLoad();
     });
 
@@ -262,11 +277,30 @@ export function selectFolderButton() {
 
         currentPlaylist.push(...supportedFiles);
 
+        renderActivePlaylist(currentPlaylist, currentTrackIndex);
+
         startPlayingAfterFirstSongLoad();
     })
 
     folderInput.click();
 }
+
+activePlaylistContainer.addEventListener("drop", (event) => {
+    event.preventDefault();
+
+    const droppedFiles = Array.from(event.dataTransfer.files);
+    const supportedFiles = validateSelectedFiles(droppedFiles);
+
+    if (supportedFiles.length === 0) {
+        return;
+    }
+
+    currentPlaylist.push(...supportedFiles);
+
+    renderActivePlaylist(currentPlaylist, currentTrackIndex);
+
+    startPlayingAfterFirstSongLoad();
+});
 
 export function repeatButton() {
     if (canRepeatCurrentSong) {
@@ -306,6 +340,7 @@ export function backwardButton() {
         currentTrackIndex = (currentPlaylist.length - 1) % currentPlaylist.length;
     }
 
+    renderActivePlaylist(currentPlaylist, currentTrackIndex);
     const selectedTrack = currentPlaylist[currentTrackIndex];
 
     if (!selectedTrack) {
@@ -325,6 +360,8 @@ export function forwardButton() {
     }
 
     currentTrackIndex = (currentTrackIndex + 1) % currentPlaylist.length;
+    renderActivePlaylist(currentPlaylist, currentTrackIndex);
+
     const selectedTrack = currentPlaylist[currentTrackIndex];
 
     if (!selectedTrack) {
@@ -393,4 +430,3 @@ export function decreaseSpeedButton(){
     setSpeed(newSpeed);
     speedRangeElement.value = newSpeed;
 }
-
