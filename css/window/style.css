@@ -37,7 +37,7 @@ body {
 
 @font-face {
     font-family: 'pixelade';
-    src: url('../assets/fonts/pixelade.TTF') format('truetype');
+    src: url('../../assets/fonts/pixelade.TTF') format('truetype');
 }
 
 /* 

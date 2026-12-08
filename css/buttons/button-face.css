@@ -33,7 +33,8 @@ button {
 #reset-button,
 #title-bar-icon,
 #okay-button,
-#playlist-button {
+#playlist-button,
+#track-icon {
     width: 48px;
     height: 48px;
     background-color: var(--theme-color);
@@ -74,41 +75,47 @@ button {
 #okay-button {
     width: 64px;
     height: 32px;
-    mask-image: url(../assets/images/error/ok.png);
+    mask-image: url(../../assets/images/error/ok.png);
 }
 
 #playlist-button {
-    mask-image: url("../assets/images/buttons/action-buttons/playlist.png"); 
+    mask-image: url("../../assets/images/buttons/action-buttons/playlist.png"); 
+}
+
+#track-icon {
+    width: 42px;
+    height: 36px;
+    mask-image: url("../../assets/images/music-player/track-icon.png")
 }
 
 #info-button {
-    mask-image: url("../assets/images/buttons/title-bar/info.png");
+    mask-image: url("../../assets/images/buttons/title-bar/info.png");
 }
 
 #minimize-button {
-    mask-image: url("../assets/images/buttons/title-bar/minimize.png");
+    mask-image: url("../../assets/images/buttons/title-bar/minimize.png");
 }
 
 #close-button {
-    mask-image: url("../assets/images/buttons/title-bar/close.png");
+    mask-image: url("../../assets/images/buttons/title-bar/close.png");
 }
 
 #title-bar-icon {
     margin-right: 10px;
     width: 19px;
     height: 23px;
-    mask-image: url("../assets/images/buttons/title-bar/title-bar-icon.png");
+    mask-image: url("../../assets/images/buttons/title-bar/title-bar-icon.png");
 }
 
 /* control buttons */
 #backward-button, #decrease-speed-button, #decrease-volume-button {
-    mask-image: url("../assets/images/buttons/control/backward.png");
+    mask-image: url("../../assets/images/buttons/control/backward.png");
     width: 24px;
     height: 24px;
 }
 
 #forward-button, #increase-speed-button, #increase-volume-button {
-    mask-image: url("../assets/images/buttons/control/forward.png");
+    mask-image: url("../../assets/images/buttons/control/forward.png");
     width: 24px;
     height: 24px;
 }
@@ -117,11 +124,11 @@ button {
     action buttons
 */
 #add-folder-button {
-    mask-image: url("../assets/images/buttons/action-buttons/add-folder.png");
+    mask-image: url("../../assets/images/buttons/action-buttons/add-folder.png");
 }
 
 #add-song-button {
-    mask-image: url("../assets/images/buttons/action-buttons/add-song.png");
+    mask-image: url("../../assets/images/buttons/action-buttons/add-song.png");
 }
 
 #repeat-button {
@@ -131,19 +138,19 @@ button {
 }
 
 #stop-music-button {
-    mask-image: url("../assets/images/buttons/action-buttons/stop.png");
+    mask-image: url("../../assets/images/buttons/action-buttons/stop.png");
 }
 
 #play-button {
-    mask-image: url("../assets/images/buttons/action-buttons/play.png");
+    mask-image: url("../../assets/images/buttons/action-buttons/play.png");
 }
 
 #pause-button {
-    mask-image: url("../assets/images/buttons/action-buttons/pause.png");
+    mask-image: url("../../assets/images/buttons/action-buttons/pause.png");
 }
 
 #reset-button {
-    mask-image: url("../assets/images/buttons/action-buttons/reset.png");
+    mask-image: url("../../assets/images/buttons/action-buttons/reset.png");
 }
 
 /* 
@@ -153,7 +160,7 @@ repeat button base and label
     position: absolute;
     inset: 0;
     background-color: var(--theme-color);
-    mask: url("../assets/images/buttons/action-buttons/repeat.png") center / contain no-repeat;
+    mask: url("../../assets/images/buttons/action-buttons/repeat.png") center / contain no-repeat;
 }
 
 #repeat-label {
