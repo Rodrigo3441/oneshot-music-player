@@ -3,16 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <title>Music Box</title>
-    <link rel="stylesheet" href="css/themes.css">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/action-buttons.css">
-    <link rel="stylesheet" href="css/title-bar.css">
-    <link rel="stylesheet" href="css/preview-sprite-animation.css">
-    <link rel="stylesheet" href="css/current-track.css">
-    <link rel="stylesheet" href="css/playback-controls.css">
-    <link rel="stylesheet" href="css/button-face.css">
-    <link rel="stylesheet" href="css/playlist.css">
-
+    <link rel="stylesheet" href="css/window/themes.css">
+    <link rel="stylesheet" href="css/window/style.css">
+    <link rel="stylesheet" href="css/window/title-bar.css">
+    <link rel="stylesheet" href="css/window/body-section.css">
+    <link rel="stylesheet" href="css/buttons/action-buttons.css">
+    <link rel="stylesheet" href="css/buttons/button-face.css">
+    <link rel="stylesheet" href="css/player/preview-sprite-animation.css">
+    <link rel="stylesheet" href="css/player/current-track.css">
+    <link rel="stylesheet" href="css/player/playback-controls.css">
+    <link rel="stylesheet" href="css/playlist/playlist.css">
+    <link rel="stylesheet" href="css/playlist/layout.css">
 </head>
 
 <body>
@@ -130,22 +131,36 @@
             <div id="playlist-container">
                 <div id="playlist-section">
                     <div id="playlist-library-container">
-                        <div class="playlist-column-title">Library</div>
-                        <!-- area for the saved playlists -->
+                        <div class="playlist-column-title">
+                            <span class="row">
+                                <div class="button-background">
+                                    <div id="library-icon"></div>
+                                </div>&nbsp;Library
+                            </span>
+                        </div>
+                        
+                        area for the saved playlists
                         <div id="library-render-section"></div>
                     </div>
                     
-                    <div id="current-playlist-container">
-                        <div class="current-playlist-title">
-                            <div class="playlist-icon">
+                    <div id="active-playlist-container">
+                        <div class="active-playlist-header" style="border-bottom: 3px solid var(--theme-color)">
+                            <div class="active-playlist-icon">
+                                <img src="assets/images/playlist/album-icon.png">
+                            </div>
+                            <div class="active-playlist-title">
+                                <span id="active-playlist-name">Unsaved list</span>
+                            </div>
 
-                            </div>
-                            <div class="playlist-title">
-                                <span id="playlist-name"></span>
-                            </div>
                         </div>
-                        <!-- area for the current playlist/queue -->
-                        <div id="current-playlist-render-section"></div>
+                        <!-- Table for displaylist the current active playlist -->
+                        <div id="active-playlist-scroll-container">
+                            <table id="active-playlist-section">
+                                <tr>
+                                    <td><p>Drag items here to create a playlist</p></td>
+                                </tr>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>
