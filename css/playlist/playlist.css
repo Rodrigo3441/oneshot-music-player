@@ -1,0 +1,72 @@
+
+/* ==============================
+   Main view containers
+================================= */
+
+#main-player-container {
+    display: block;
+    width: 100%;
+}
+
+#playlist-container {
+    display: none;
+}
+
+/* ==============================
+   Active playlist table
+================================= */
+
+#active-playlist-section {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    line-height: 25px;
+}
+
+#active-playlist-section tr {
+    border-bottom: 2px solid var(--theme-color);
+    align-items: center;
+}
+
+#active-playlist-section td {
+    padding: 10px;
+}
+
+/* Scrollable track list */
+#active-playlist-scroll-container {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* ==============================
+   Track elements
+================================= */
+
+.active-playlist-track-icon {
+    content: "";
+    width: 32px;
+    background-color: var(--theme-color);
+    mask-image: url("../../assets/images/playlist/track-icon.png");
+    mask-size: 28px 24px;
+    mask-repeat: no-repeat;
+    mask-position: center;
+}
+
+.active-playlist-track-name {
+    width: auto;
+}
+
+.active-playlist-track-playing {
+    background-color: hsl(from var(--theme-color) calc(h + 180) s l);
+    /* Snaps to black if lightness > 50%, white if lightness < 50% */
+    color: hsl(from var(--theme-color) 0 0% calc((50 - l) * 100%));
+}
+
+.active-playlist-header {
+    display: flex;
+    flex-direction: row;
+    padding: 15px;
+    gap: 10px;
+}
