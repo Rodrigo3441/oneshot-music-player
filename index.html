@@ -144,15 +144,28 @@
                     </div>
                     
                     <div id="active-playlist-container">
-                        <div class="active-playlist-header" style="border-bottom: 3px solid var(--theme-color)">
-                            <div class="active-playlist-icon">
-                                <img src="assets/images/playlist/album-icon.png">
-                            </div>
+                        <!-- current playlist icon and title area -->
+                        <div class="active-playlist-header">
+                            <div id="active-playlist-icon"></div>
+
                             <div class="active-playlist-title">
                                 <span id="active-playlist-name">Unsaved list</span>
                             </div>
-
                         </div>
+
+                        <!-- current playlist action buttons -->
+                        <div class="active-playlist-action-buttons">
+                            <div class="button-background">
+                                <button type="button" id="delete-current-playlist-button"></button>
+                                Clean list
+                            </div>
+
+                            <div class="button-background">
+                                Save list
+                                <button type="button" id="save-current-playlist-button"></button>
+                            </div>
+                        </div>
+                        
                         <!-- Table for displaylist the current active playlist -->
                         <div id="active-playlist-scroll-container">
                             <table id="active-playlist-section">
