@@ -4,12 +4,12 @@
 ================================= */
 
 #main-player-container {
-    display: block;
+    display: none;
     width: 100%;
 }
 
 #playlist-container {
-    display: none;
+    display: block;
 }
 
 /* ==============================
@@ -54,6 +54,16 @@
     mask-position: center;
 }
 
+#active-playlist-icon {
+    content: "";
+    width: 48px;
+    height: 56px;
+    background-color: var(--theme-color);
+    mask-image: url("../../assets/images/playlist/album-icon.png");
+    mask-repeat: no-repeat;
+    mask-position: center;
+}
+
 .active-playlist-track-name {
     width: auto;
 }
@@ -69,4 +79,12 @@
     flex-direction: row;
     padding: 15px;
     gap: 10px;
+    /* border-bottom: 3px solid var(--theme-color); */
+}
+
+.active-playlist-action-buttons {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--theme-color);
+    padding: 10px;
 }

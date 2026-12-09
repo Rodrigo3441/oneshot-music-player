@@ -34,7 +34,10 @@ button {
 #title-bar-icon,
 #okay-button,
 #playlist-button,
-#track-icon {
+#track-icon,
+#delete-current-playlist-button,
+#save-current-playlist-button,
+#cancel-button {
     width: 48px;
     height: 48px;
     background-color: var(--theme-color);
@@ -60,8 +63,35 @@ button {
 #reset-button:hover,
 #repeat-button:hover,
 #okay-button:hover,
-#playlist-button:hover {
+#playlist-button:hover,
+#delete-current-playlist-button:hover,
+#save-current-playlist-button:hover,
+#cancel-button:hover {
     filter: brightness(0.50);
+}
+
+#info-button:active,
+#minimize-button:active,
+#close-button:active,
+#backward-button:active,
+#forward-button:active,
+#decrease-speed-button:active,
+#increase-speed-button:active,
+#decrease-volume-button:active,
+#increase-volume-button:active,
+#add-folder-button:active,
+#add-song-button:active,
+#stop-music-button:active,
+#play-button:active,
+#pause-button:active,
+#reset-button:active,
+#repeat-button:active,
+#okay-button:active,
+#playlist-button:active,
+#delete-current-playlist-button:active,
+#save-current-playlist-button:active,
+#cancel-button:active {
+    filter: brightness(0.25);
 }
 
 /* title bar buttons and icons */
@@ -78,8 +108,26 @@ button {
     mask-image: url(../../assets/images/error/ok.png);
 }
 
+#cancel-button {
+    width: 84px;
+    height: 32px;
+    mask-image: url(../../assets/images/playlist/cancel.png);
+}
+
+#delete-current-playlist-button {
+    width: 32px;
+    height: 32px;
+    mask-image: url("../../assets/images/playlist/discard.png"); 
+}
+
+#save-current-playlist-button {
+    width: 32px;
+    height: 32px;
+    mask-image: url("../../assets/images/playlist/save.png"); 
+}
+
 #playlist-button {
-    mask-image: url("../../assets/images/buttons/action-buttons/playlist.png"); 
+    mask-image: url("../../assets/images/buttons/action-buttons/playlist-in.png"); 
 }
 
 #track-icon {
