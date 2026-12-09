@@ -4,11 +4,25 @@ export function renderActivePlaylist(playlist, currentIndex) {
     // Clear previous entries
     activePlaylistTable.innerHTML = "";
 
+    if (playlist.length === 0) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        const message = document.createElement("p");
+
+        message.textContent = "Drag items here to create a playlist";
+
+        cell.colSpan = 2; // Adjust according to your table columns
+        cell.appendChild(message);
+        row.appendChild(cell);
+
+        activePlaylistTable.appendChild(row);
+        return;
+    }
+    
+
     // Generate a row for each track
     playlist.forEach((track, index) => {
-        const row = document.createElement("tr");
-        console.log("Track index:", index);
-        console.log("Current track index:", currentIndex);          
+        const row = document.createElement("tr");       
 
         // Highlight the current track
         if (index === currentIndex) {
