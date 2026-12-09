@@ -1,108 +1,94 @@
+const fs = require('node:fs/promises');
 const path = require('node:path');
+const { createErrorWindow } = require('./error-window');
+const { openCreatePlaylistWindow } = require('./create-playlist-window');
 const { app, BrowserWindow, ipcMain } = require('electron');
 
 let mainWindow;
-let errorWindow;
+
+let playlistsPath
 
 function createMainWindow() {
-  mainWindow = new BrowserWindow({
-    width: 640,
-    height: 530,
-    minWidth: 640,
-    minHeight: 530,
-    frame: false,
-    // menu: null,
-    resizable: true,
-    webPreferences: {
-      preload: path.join(__dirname, "preload.js"),
-      contextIsolation: true,
-    },
-  });
-
-  // Remova a margem padrão
-  mainWindow.webContents.on('did-finish-load', () => {
-    mainWindow.webContents.insertCSS(`
-      body {
-        margin: 0;
-        padding: 0;
-      }
-      #custom-title-bar {
-        -webkit-app-region: drag;
-      }
-      #custom-title-bar button {
-        -webkit-app-region: no-drag;
-      }
-    `);
-  });
-
-  // Impedir zoom usando as teclas de atalho (Ctrl +, Ctrl -)
-  mainWindow.webContents.on('before-input-event', (event, input) => {
-    if (input.control && (input.key === '+' || input.key === '-')) {
-      event.preventDefault(); // Impedir a ação padrão do zoom
-    }
-	
-	if (input.key === 'F11') {
-      event.preventDefault();
-    }
-  });
-  
-  
-
-  mainWindow.loadFile(path.join(__dirname, '..', 'index.html'));
-
-  ipcMain.on("window:minimize", () => {
-    mainWindow.minimize();
-  });
-
-  ipcMain.on("window:close", (event) => {
-      const window = BrowserWindow.fromWebContents(event.sender);
-
-      if (window && !window.isDestroyed()) {
-          window.close();
-      }
-  });
-
-  ipcMain.on("error:show", (event, { title, message }) => {
-      createErrorWindow(title, message);
-  });
-}
-
-function createErrorWindow(title, message) {
-    if (errorWindow && !errorWindow.isDestroyed()) {
-        errorWindow.focus();
-        return;
-    }
-
-    errorWindow = new BrowserWindow({
-        width: 500,
-        height: 300,
-        minWidth: 500,
-        minHeight: 300,
-        maxWidth: 500,
-        maxHeight: 300,
-        parent: mainWindow,
-        modal: true,
+    mainWindow = new BrowserWindow({
+        width: 640,
+        height: 530,
+        minWidth: 640,
+        minHeight: 530,
         frame: false,
-        resizable: false,
+        resizable: true,
         webPreferences: {
+            preload: path.join(__dirname, "preload.js"),
             contextIsolation: true,
-            preload: path.join(__dirname, 'preload.js')
+        },
+    });
+
+
+    // Impedir zoom usando as teclas de atalho (Ctrl +, Ctrl -)
+    mainWindow.webContents.on('before-input-event', (event, input) => {
+        if (input.control && (input.key === '+' || input.key === '-')) {
+            event.preventDefault(); // Impedir a ação padrão do zoom
+        }
+
+        if (input.key === 'F11') {
+            event.preventDefault();
         }
     });
 
-    errorWindow.loadFile(
-        path.join(__dirname, '..', 'pages', 'error', 'error.html')
-    );
 
-    errorWindow.webContents.once('did-finish-load', () => {
-        errorWindow.webContents.send('error:display', { title, message });
+    mainWindow.loadFile(path.join(__dirname, '..', 'index.html'));
+
+    ipcMain.on("window:minimize", () => {
+        mainWindow.minimize();
     });
 
-    errorWindow.on('closed', () => {
-        errorWindow = null;
-    });    
+    ipcMain.on("window:close", (event) => {
+        const window = BrowserWindow.fromWebContents(event.sender);
+
+        if (window && !window.isDestroyed()) {
+            window.close();
+        }
+    });
+
+    ipcMain.on("error:show", (event, { title, message }) => {
+        createErrorWindow(title, message, mainWindow);
+    });
+
+    ipcMain.on('playlist:create-window', (event) => {
+        const parentWindow = BrowserWindow.fromWebContents(event.sender);
+        openCreatePlaylistWindow(parentWindow);
+    });
+
+    ipcMain.handle("playlist:get-path", () => {
+        return playlistsPath;
+    })
+
+    ipcMain.handle("playlist:save", async (_event, playlistData) => {
+        const filePath = path.join(playlistsPath, `${playlistData.id}.json`);
+
+        const jsonContent = JSON.stringify(playlistData, null, 4);
+
+        await fs.writeFile(filePath, jsonContent, "utf-8");
+    })
+
+    ipcMain.on("playlist:submit-name", (event, name) => {
+        const childWindow = BrowserWindow.fromWebContents(event.sender);
+        const parentWindow = childWindow?.getParentWindow();
+
+        if (parentWindow && !parentWindow.isDestroyed()) {
+            parentWindow.webContents.send("playlist:name-received", name);
+        }
+    });
 }
 
-app.whenReady().then(() => {
+app.commandLine.appendSwitch('enable-logging');
+
+app.whenReady().then(async () => {
+    const userDataPath = app.getPath('userData');
+    playlistsPath = path.join(userDataPath, 'playlists');
+
+    await fs.mkdir(playlistsPath, { recursive: true });
+    console.log("Playlists directory:", playlistsPath);
+
+
     createMainWindow();
 });
