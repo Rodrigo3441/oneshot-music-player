@@ -25,3 +25,13 @@
     right: 10px;
     text-align: right;
 }
+
+#error-image-container {
+    content: "";
+    width: 28px;
+    height: 28px;
+    background-color: var(--theme-color);
+    mask-image: url("../../assets/images/error/error.png");
+    mask-repeat: no-repeat;
+    mask-position: center;
+}
