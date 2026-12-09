@@ -1,28 +1,30 @@
-import { 
+import {
     volumeCurrentLabel,
     volumeRangeElement,
     updateVolumeElements
- } from "./playback-volume.js";
+} from "./playback-volume.js";
 
- import {
+import {
     speedCurrentLabel,
     speedRangeElement,
     updateSpeedElements
- } from "./playback-speed.js"
+} from "./playback-speed.js"
 
- import {
+import {
     currentTrackTimeText,
     totalTrackTime,
     progressbarRangeElement,
     updateProgressbarElements
- } from "./playback-progressbar.js"
+} from "./playback-progressbar.js"
 
- import {
+import {
     renderActivePlaylist
- } from "../playlist/render-current-playlist.js";
+} from "../playlist/render.js";
 
- import { getFileType } from "./helpers.js"
- import { showError } from "../error-handler.js";
+import { getFileType } from "./helpers.js"
+import { showError } from "../error-handler.js";
+
+import { saveCurrentPlaylist } from "../playlist/export.js";
 
 // buttons that need to be updated
 export const playPauseButtonElement = document.getElementById("play-button");
@@ -96,12 +98,12 @@ audio.addEventListener("ended", () => {
     if (canRepeatCurrentSong) {
         audio.currentTime = 0;
         playAudio(false);
-    } else if (currentTrackIndex === currentPlaylist.length - 1){
+    } else if (currentTrackIndex === currentPlaylist.length - 1) {
         stopAudio();
-    }  else {
+    } else {
         currentTrackIndex++;
         renderActivePlaylist(currentPlaylist, currentTrackIndex);
-        updateCurrentTrack(currentPlaylist[currentTrackIndex], false); 
+        updateCurrentTrack(currentPlaylist[currentTrackIndex], false);
     }
 })
 
@@ -140,11 +142,17 @@ function formatTime(time) {
     return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
 }
 
+function cleanCurrentAudioURL() {
+    if (currentAudioURL !== null) {
+        URL.revokeObjectURL(currentAudioURL);
+    }
+}
+
 // change the sprites when the audio is playing
 function audioPlaying() {
     lampImageElement.src = "assets/images/music-player/lamp-on.gif";
     gramophoneImageElement.src = "assets/images/music-player/gramophone-on.gif";
-    
+
     const nikoPossibleElements = [
         "assets/images/music-player/niko1-on.gif",
         "assets/images/music-player/niko2-on.gif",
@@ -163,10 +171,8 @@ function stopAudio() {
     playPauseButtonElement.style.maskImage = 'url("assets/images/buttons/action-buttons/play.png")'
 }
 
-function updateAudioSource(selectedTrack){
-    if (currentAudioURL !== null){
-        URL.revokeObjectURL(currentAudioURL);
-    }
+function updateAudioSource(selectedTrack) {
+    cleanCurrentAudioURL();
 
     currentAudioURL = URL.createObjectURL(selectedTrack);
     audio.src = currentAudioURL;
@@ -189,7 +195,7 @@ function playAudio(updateSprites = true) {
 
 function playSelectedTrack() {
     const selectedTrack = currentPlaylist[currentTrackIndex];
-    
+
     if (!selectedTrack) {
         return;
     }
@@ -198,7 +204,7 @@ function playSelectedTrack() {
     playAudio();
 }
 
-function updateCurrentTrack(selectedTrack, isAudioPaused){
+function updateCurrentTrack(selectedTrack, isAudioPaused) {
     playbackErrorHandled = false;
     trackNameElement.textContent = selectedTrack.name;
     updateAudioSource(selectedTrack);
@@ -218,7 +224,7 @@ function setSpeed(newSpeed) {
     updateSpeedElements(newSpeed);
 }
 
-function startPlayingAfterFirstSongLoad(){
+function startPlayingAfterFirstSongLoad() {
     if (currentTrackIndex === -1 && currentPlaylist.length > 0) {
         currentTrackIndex = 0;
         renderActivePlaylist(currentPlaylist, currentTrackIndex);
@@ -261,7 +267,7 @@ export function selectSongButton() {
         startPlayingAfterFirstSongLoad();
     });
 
-    fileInput.click(); 
+    fileInput.click();
 }
 
 export function selectFolderButton() {
@@ -334,7 +340,7 @@ export function backwardButton() {
         return;
     }
 
-    if (currentTrackIndex > 0){
+    if (currentTrackIndex > 0) {
         currentTrackIndex = (currentTrackIndex - 1) % currentPlaylist.length;
     } else {
         currentTrackIndex = (currentPlaylist.length - 1) % currentPlaylist.length;
@@ -346,7 +352,7 @@ export function backwardButton() {
     if (!selectedTrack) {
         return;
     }
-    
+
     updateCurrentTrack(selectedTrack, audio.paused);
 }
 
@@ -367,18 +373,18 @@ export function forwardButton() {
     if (!selectedTrack) {
         return;
     }
-    
+
     updateCurrentTrack(selectedTrack, audio.paused);
 }
 
 // Volume bar functionality
-export function increaseVolumeButton(){
+export function increaseVolumeButton() {
     const currentVolume = Number(volumeRangeElement.value);
     const volumeStep = Number(volumeRangeElement.step);
 
     const newVolume = currentVolume + volumeStep;
 
-    if (newVolume > 100){
+    if (newVolume > 100) {
         return;
     }
 
@@ -386,13 +392,13 @@ export function increaseVolumeButton(){
     volumeRangeElement.value = newVolume;
 }
 
-export function decreaseVolumeButton(){
+export function decreaseVolumeButton() {
     const currentVolume = Number(volumeRangeElement.value);
     const volumeStep = Number(volumeRangeElement.step);
 
     const newVolume = currentVolume - volumeStep;
 
-    if (newVolume < 0){
+    if (newVolume < 0) {
         return;
     }
 
@@ -403,13 +409,13 @@ export function decreaseVolumeButton(){
 
 
 // Speed bar functionality
-export function increaseSpeedButton(){
+export function increaseSpeedButton() {
     const currentSpeed = Number(speedRangeElement.value);
     const speedStep = Number(speedRangeElement.step);
 
     const newSpeed = currentSpeed + speedStep;
 
-    if (newSpeed > speedRangeElement.max){
+    if (newSpeed > speedRangeElement.max) {
         return;
     }
 
@@ -417,16 +423,52 @@ export function increaseSpeedButton(){
     speedRangeElement.value = newSpeed;
 }
 
-export function decreaseSpeedButton(){
+export function decreaseSpeedButton() {
     const currentSpeed = Number(speedRangeElement.value);
     const speedStep = Number(speedRangeElement.step);
 
     const newSpeed = currentSpeed - speedStep;
 
-    if (newSpeed < speedRangeElement.min){
+    if (newSpeed < speedRangeElement.min) {
         return;
     }
 
     setSpeed(newSpeed);
     speedRangeElement.value = newSpeed;
+}
+
+export function cleanCurrentPlaylist() {
+    if (currentPlaylist.length === 0) {
+        return;
+    }
+
+    stopAudio();
+    audio.removeAttribute("src");
+    audio.load();
+
+    cleanCurrentAudioURL();
+    currentPlaylist = [];
+    currentTrackIndex = -1;
+    currentTrackName = null;
+    trackNameElement.textContent = "---";
+
+    updateProgressbarElements(0);
+    renderActivePlaylist(currentPlaylist, currentTrackIndex);
+}
+
+export function showCreatePlaylistDialog() {
+    if (currentPlaylist.length === 0) {
+        showError(
+            "Playlist Creation Error",
+            "Cannot create an empty playlist"
+        );
+
+        return;
+    }
+
+    let playlistName = window.playlistStorage.openCreatePlaylistWindow();
+
+    window.playlistStorage.onPlaylistNameReceived((name) => {
+        saveCurrentPlaylist(name);
+    });
 }

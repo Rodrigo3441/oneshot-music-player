@@ -11,7 +11,9 @@ import {
     increaseVolumeButton,
     decreaseVolumeButton,
     increaseSpeedButton,
-    decreaseSpeedButton
+    decreaseSpeedButton,
+    cleanCurrentPlaylist,
+    showCreatePlaylistDialog
 } from "../player/track-control.js";
 
 // buttons
@@ -22,7 +24,7 @@ import {
 import {
   playlistButtonElement,
   togglePlayerPlaylistView
-} from "../playlist/view-control.js"
+} from "../playlist/view-toggle.js"
 
 // Track selection buttons
 const selectFolderButtonElement = document.getElementById("add-folder-button");
@@ -45,6 +47,10 @@ const decreaseVolumeButtonElement = document.getElementById("decrease-volume-but
 const increaseSpeedButtonElement = document.getElementById("increase-speed-button");
 const decreaseSpeedButtonElement = document.getElementById("decrease-speed-button");
 
+// Playlist action buttons
+const deleteCurrentPlaylistButtonElement = document.getElementById("delete-current-playlist-button");
+const saveCurrentPlaylistButtonElement = document.getElementById("save-current-playlist-button");
+
 playlistButtonElement.addEventListener("click", togglePlayerPlaylistView);
 selectFolderButtonElement.addEventListener("click", selectFolderButton);
 selectSongButtonElement.addEventListener("click", selectSongButton);
@@ -55,6 +61,9 @@ repeatButtonElement.addEventListener("click", repeatButton);
 
 forwardButtonElement.addEventListener("click", forwardButton);
 backwardButtonElement.addEventListener("click", backwardButton);
+
+deleteCurrentPlaylistButtonElement.addEventListener("click", cleanCurrentPlaylist);
+saveCurrentPlaylistButtonElement.addEventListener("click", showCreatePlaylistDialog);
 
 // volume and speed action buttons
 let holdInterval; 
@@ -85,6 +94,3 @@ decreaseSpeedButtonElement.addEventListener("pointerdown", () => {
 
 // Stop both when released
 window.addEventListener("pointerup", () => clearInterval(holdInterval));
-
-
-

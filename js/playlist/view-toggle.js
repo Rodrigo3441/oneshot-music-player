@@ -11,14 +11,14 @@ export function togglePlayerPlaylistView() {
 
         mainPlayerContainer.style.display = "block";
         playlistContainer.style.display = "none";
+        playlistButtonElement.style.maskImage = "url('assets/images/buttons/action-buttons/playlist-in.png')"
 
-        console.log("going back to player");
     } else {
         isPlaylistViewVisible = true;
 
         mainPlayerContainer.style.display = "none";
         playlistContainer.style.display = "block";
+        playlistButtonElement.style.maskImage = "url('assets/images/buttons/action-buttons/playlist-out.png')"
 
-        console.log("Showing availabe playlists");
     }
 }
