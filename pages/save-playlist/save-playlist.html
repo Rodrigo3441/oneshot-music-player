@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+    <meta charset="UTF-8">
+    <title>Music Box - Create Playlist</title>
+    <link rel="stylesheet" href="../../css/window/themes.css">
+    <link rel="stylesheet" href="../../css/window/style.css">
+    <link rel="stylesheet" href="../../css/buttons/action-buttons.css">
+    <link rel="stylesheet" href="../../css/window/title-bar.css">
+    <link rel="stylesheet" href="../../css/buttons/button-face.css">
+    <link rel="stylesheet" href="save-playlist.css">
+</head>
+
+<body>
+
+    <div class="create-playlist-section">
+        <!--title bar -->
+        <div class="title-bar-section">
+            <div class="title-bar-name">
+                <span class="row">
+                    <span id="create-playlist-title">Create playlist</span>
+                </span>
+            </div>
+
+            <!--close and minimize buttons -->
+            <div class="title-bar-buttons">
+
+                <div class="button-background">
+                    <button type="button" id="close-button"></button>
+                </div>
+            </div>
+        </div>
+        <hr>
+
+        <div class="create-playlist-container-section">
+            <div id="create-playlist-image-container"></div>
+
+            <div id="create-playlist-message-container">
+                <span id="create-playlist-message">Please enter a name for your playlist</span><br><br>
+                    <input
+                    type="text"
+                    id="playlist-name-input"
+                    placeholder="My Playlist"
+                >
+            </div>
+        </div>
+
+        <div class="okay-button-container">
+            <div class="button-background">
+                <button type="button" id="cancel-button"></button>
+            </div>
+
+            <div class="button-background">
+                <button type="button" id="okay-button"></button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="save-playlist.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+.create-playlist-section {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    background-color: var(--theme-background);  
+    color: var(--theme-color);
+    border: 6px solid var(--theme-color);
+    position: relative;
+}
+
+.create-playlist-container-section {
+    display: flex;
+    padding: 20px;
+    justify-content: left;
+    vertical-align: middle;
+    align-items: center;
+    gap: 20px;
+}
+
+.okay-button-container {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    text-align: right;
+}
+
+#create-playlist-image-container {
+    content: "";
+    width: 28px;
+    height: 28px;
+    background-color: var(--theme-color);
+    mask-image: url("../../assets/images/playlist/save-dialog-icon.png");
+    mask-repeat: no-repeat;
+    mask-position: center;
+}
+
+#playlist-name-input {
+    border: 3px solid var(--theme-color);
+    background-color: var(--background-color);
+    font-family: pixelade;
+    font-size: 25px;
+    color: var(--theme-color);
+    padding: 10px;
+}
+
+#playlist-name-input:hover {
+    filter: brightness(0.50);
+}
+
+#playlist-name-input:focus {
+    outline: none; 
+    filter: brightness(1.50);
+}
+
+#playlist-name-input::placeholder {
+    color: var(--theme-color);
+    filter: brightness(0.75);
+}
