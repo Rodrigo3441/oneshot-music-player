@@ -1,6 +1,6 @@
-
 const path = require('node:path');
 const { BrowserWindow } = require('electron');
+const { applyWindowTheme } = require('./apply-window-theme');
 
 let createPlaylistWindow;
 
@@ -23,12 +23,14 @@ function openCreatePlaylistWindow(parentWindow = null) {
         resizable: false,
         webPreferences: {
             contextIsolation: true,
-            preload: path.join(__dirname, 'preload.js')
+            preload: path.join(__dirname, '..', 'preload.js')
         }
     });
 
+    applyWindowTheme(createPlaylistWindow);
+
     createPlaylistWindow.loadFile(
-        path.join(__dirname, '..', 'pages', 'save-playlist', 'save-playlist.html')
+        path.join(__dirname, '..', '..', 'pages', 'save-playlist', 'save-playlist.html')
     );
 
     createPlaylistWindow.on('closed', () => {

@@ -1,5 +1,6 @@
 const path = require('node:path');
 const { BrowserWindow } = require('electron');
+const { applyWindowTheme } = require('./apply-window-theme');
 
 let errorWindow;
 
@@ -22,12 +23,14 @@ function createErrorWindow(title, message, parentWindow = null) {
         resizable: false,
         webPreferences: {
             contextIsolation: true,
-            preload: path.join(__dirname, 'preload.js')
+            preload: path.join(__dirname, '..', 'preload.js')
         }
     });
 
+    applyWindowTheme(errorWindow);
+
     errorWindow.loadFile(
-        path.join(__dirname, '..', 'pages', 'error', 'error.html')
+        path.join(__dirname, '..', '..', 'pages', 'error', 'error.html')
     );
 
     errorWindow.webContents.once('did-finish-load', () => {
