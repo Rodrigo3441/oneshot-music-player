@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+    <meta charset="UTF-8">
+    <title>Music Box - Settings</title>
+    <link rel="stylesheet" href="../../css/window/themes.css">
+    <link rel="stylesheet" href="../../css/window/style.css">
+    <link rel="stylesheet" href="../../css/buttons/action-buttons.css">
+    <link rel="stylesheet" href="../../css/window/title-bar.css">
+    <link rel="stylesheet" href="../../css/buttons/button-face.css">
+    <link rel="stylesheet" href="settings.css">
+</head>
+
+<body>
+
+    <div class="settings-section">
+        <!--title bar -->
+        <div class="title-bar-section">
+            <div class="title-bar-name">
+                <span class="row">
+                    <div class="button-background">
+                        <div id="settings-title-bar-icon"></div>
+                    </div>Customize
+                </span>
+            </div>
+
+            <!--close and minimize buttons -->
+            <div class="title-bar-buttons">
+
+                <div class="button-background">
+                    <button type="button" id="close-button"></button>
+                </div>
+            </div>
+        </div>
+        <hr>
+
+        <div class="settings-container-section">
+            <!-- Window color -->
+            Window color
+            <div id="window-color">
+                <div class="window-color-section">
+                    <div class="window-color-controls-section">
+                        
+                        <!-- Previous color -->
+                        <div class="button-background">
+                            <button type="button" id="previous-color-button"></button>
+                        </div>
+
+                        <!-- Current color preview -->
+                        <div class="window-color-preview-section">
+                            <div id="window-color-preview">Purple</div>
+                        </div>
+
+                        <!-- Next color -->
+                        <div class="button-background">
+                            <button type="button" id="next-color-button"></button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+
+        <div class="settings-button-container">
+            <div class="button-background">
+                <button type="button" id="okay-button"></button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="settings.js"></script>
+    <script src="window-color.js" type="module"></script>
+    <script src="../../js/listeners/theme-color-updater.js"></script>
+    
+</body>
+</html>
