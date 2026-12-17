@@ -20,6 +20,7 @@
   },
   "homepage": "https://github.com/Rodrigo3441/oneshot-music-player#readme",
   "devDependencies": {
-    "electron": "^45.6.1"
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
   }
 }
