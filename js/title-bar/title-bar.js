@@ -12,6 +12,10 @@ closeButtonElement.addEventListener("click", () => {
     window.windowControls.close();
 })
 
+helpButtonElement.addEventListener("click", () => {
+    window.settings.showSettings();
+})
+
 
 function minimizeButton() {
 }
