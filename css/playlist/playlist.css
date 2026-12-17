@@ -4,12 +4,12 @@
 ================================= */
 
 #main-player-container {
-    display: none;
+    display: block;
     width: 100%;
 }
 
 #playlist-container {
-    display: block;
+    display: none;
 }
 
 /* ==============================
@@ -69,9 +69,9 @@
 }
 
 .active-playlist-track-playing {
-    background-color: hsl(from var(--theme-color) calc(h + 180) s l);
+    background-color: rgb(from var(--theme-color) calc(255 - r) calc(255 - g) calc(255 - b));
     /* Snaps to black if lightness > 50%, white if lightness < 50% */
-    color: hsl(from var(--theme-color) 0 0% calc((50 - l) * 100%));
+    color: hsl(from var(--theme-color) 0 0% calc((l - 50) * 1000));
 }
 
 .active-playlist-header {
