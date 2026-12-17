@@ -31,13 +31,14 @@ button {
 #play-button,
 #pause-button,
 #reset-button,
-#title-bar-icon,
 #okay-button,
 #playlist-button,
 #track-icon,
 #delete-current-playlist-button,
 #save-current-playlist-button,
-#cancel-button {
+#cancel-button,
+#previous-color-button,
+#next-color-button {
     width: 48px;
     height: 48px;
     background-color: var(--theme-color);
@@ -66,7 +67,9 @@ button {
 #playlist-button:hover,
 #delete-current-playlist-button:hover,
 #save-current-playlist-button:hover,
-#cancel-button:hover {
+#cancel-button:hover,
+#previous-color-button:hover,
+#next-color-button:hover {
     filter: brightness(0.50);
 }
 
@@ -90,7 +93,9 @@ button {
 #playlist-button:active,
 #delete-current-playlist-button:active,
 #save-current-playlist-button:active,
-#cancel-button:active {
+#cancel-button:active,
+#previous-color-button:active,
+#next-color-button:active {
     filter: brightness(0.25);
 }
 
@@ -105,25 +110,25 @@ button {
 #okay-button {
     width: 64px;
     height: 32px;
-    mask-image: url(../../assets/images/error/ok.png);
+    mask-image: url("../../assets/images/buttons/action-buttons/ok.png");
 }
 
 #cancel-button {
     width: 84px;
     height: 32px;
-    mask-image: url(../../assets/images/playlist/cancel.png);
+    mask-image: url("../../assets/images/buttons/action-buttons/cancel.png");
 }
 
 #delete-current-playlist-button {
     width: 32px;
     height: 32px;
-    mask-image: url("../../assets/images/playlist/discard.png"); 
+    mask-image: url("../../assets/images/buttons/action-buttons/discard.png"); 
 }
 
 #save-current-playlist-button {
     width: 32px;
     height: 32px;
-    mask-image: url("../../assets/images/playlist/save.png"); 
+    mask-image: url("../../assets/images/buttons/action-buttons/save.png"); 
 }
 
 #playlist-button {
@@ -148,21 +153,14 @@ button {
     mask-image: url("../../assets/images/buttons/title-bar/close.png");
 }
 
-#title-bar-icon {
-    margin-right: 10px;
-    width: 19px;
-    height: 23px;
-    mask-image: url("../../assets/images/buttons/title-bar/title-bar-icon.png");
-}
-
 /* control buttons */
-#backward-button, #decrease-speed-button, #decrease-volume-button {
+#backward-button, #decrease-speed-button, #decrease-volume-button, #previous-color-button {
     mask-image: url("../../assets/images/buttons/control/backward.png");
     width: 24px;
     height: 24px;
 }
 
-#forward-button, #increase-speed-button, #increase-volume-button {
+#forward-button, #increase-speed-button, #increase-volume-button, #next-color-button {
     mask-image: url("../../assets/images/buttons/control/forward.png");
     width: 24px;
     height: 24px;
@@ -218,3 +216,4 @@ repeat button base and label
     height: 100%;
     object-fit: contain;
 }
+

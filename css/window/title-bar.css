@@ -22,3 +22,32 @@ title bar buttons container
     padding-top: 4px;
     padding-right: 4px;
 }
+
+/* 
+title bar icons
+*/
+
+#title-bar-icon,
+#settings-title-bar-icon {
+    background-color: var(--theme-color);
+    mask-repeat: no-repeat;
+    mask-size: contain;
+    mask-position: center;
+}
+
+#title-bar-icon,
+#settings-title-bar-icon {
+    margin-right: 10px;
+}
+
+#title-bar-icon {
+    width: 19px;
+    height: 23px;
+    mask-image: url("../../assets/images/buttons/title-bar/title-bar-icon.png");
+}
+
+#settings-title-bar-icon {
+    width: 22px;
+    height: 22px;
+    mask-image: url("../../assets/images/settings/icon.png");
+}
