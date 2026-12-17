@@ -1,12 +1,14 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
-const { createErrorWindow } = require('./error-window');
-const { openCreatePlaylistWindow } = require('./create-playlist-window');
 const { app, BrowserWindow, ipcMain } = require('electron');
+const { registerSettingsIpcHandlers } = require('./ipcHandlers/settings');
+const { registerWindowIpcHandlers } = require('./ipcHandlers/window');
+const { registerErrorIpcHandlers } = require('./ipcHandlers/error');
+const { registerPlaylistIpcHandlers } = require('./ipcHandlers/playlist');
+const { setPlaylistsPath } = require('./configuration/playlist-state');
 
 let mainWindow;
-
-let playlistsPath
+let configPath;
 
 function createMainWindow() {
     mainWindow = new BrowserWindow({
@@ -37,54 +39,38 @@ function createMainWindow() {
 
     mainWindow.loadFile(path.join(__dirname, '..', 'index.html'));
 
-    ipcMain.on("window:minimize", () => {
-        mainWindow.minimize();
-    });
+    registerSettingsIpcHandlers(mainWindow);
+    registerWindowIpcHandlers(mainWindow);
+    registerErrorIpcHandlers(mainWindow);
+    registerPlaylistIpcHandlers(mainWindow);
+}
 
-    ipcMain.on("window:close", (event) => {
-        const window = BrowserWindow.fromWebContents(event.sender);
+async function loadConfig() {
+    const defaultConfig = {
+        themeIndex: 0
+    };
 
-        if (window && !window.isDestroyed()) {
-            window.close();
-        }
-    });
+    try {
+        const configContent = await fs.readFile(configPath, "utf-8");
+        return JSON.parse(configContent);
+    } catch {
+        await fs.writeFile(
+            configPath,
+            JSON.stringify(defaultConfig, null, 4),
+            "utf-8"
+        );
 
-    ipcMain.on("error:show", (event, { title, message }) => {
-        createErrorWindow(title, message, mainWindow);
-    });
-
-    ipcMain.on('playlist:create-window', (event) => {
-        const parentWindow = BrowserWindow.fromWebContents(event.sender);
-        openCreatePlaylistWindow(parentWindow);
-    });
-
-    ipcMain.handle("playlist:get-path", () => {
-        return playlistsPath;
-    })
-
-    ipcMain.handle("playlist:save", async (_event, playlistData) => {
-        const filePath = path.join(playlistsPath, `${playlistData.id}.json`);
-
-        const jsonContent = JSON.stringify(playlistData, null, 4);
-
-        await fs.writeFile(filePath, jsonContent, "utf-8");
-    })
-
-    ipcMain.on("playlist:submit-name", (event, name) => {
-        const childWindow = BrowserWindow.fromWebContents(event.sender);
-        const parentWindow = childWindow?.getParentWindow();
-
-        if (parentWindow && !parentWindow.isDestroyed()) {
-            parentWindow.webContents.send("playlist:name-received", name);
-        }
-    });
+        return defaultConfig;
+    }
 }
 
 app.commandLine.appendSwitch('enable-logging');
 
 app.whenReady().then(async () => {
     const userDataPath = app.getPath('userData');
-    playlistsPath = path.join(userDataPath, 'playlists');
+    const playlistsPath = path.join(userDataPath, 'playlists');
+    setPlaylistsPath(playlistsPath);
+
 
     await fs.mkdir(playlistsPath, { recursive: true });
     console.log("Playlists directory:", playlistsPath);
