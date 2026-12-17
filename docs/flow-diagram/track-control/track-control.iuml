@@ -1,0 +1,64 @@
+@startuml
+left to right direction
+
+package "Exported Controls" {
+  [selectSongButton]
+  [selectFolderButton]
+  [repeatButton]
+  [stopButton]
+  [playPauseButton]
+  [backwardButton]
+  [rewindButton]
+  [forwardButton]
+  [increaseVolumeButton]
+  [decreaseVolumeButton]
+  [increaseSpeedButton]
+  [decreaseSpeedButton]
+  [cleanCurrentPlaylist]
+}
+
+package "Shared Helpers" {
+  [validateSelectedFiles]
+  [startPlayingAfterFirstSongLoad]
+  [playSelectedTrack]
+  [updateCurrentTrack]
+  [updateAudioSource]
+  [cleanCurrentAudioURL]
+  [playAudio]
+  [stopAudio]
+  [audioPlaying]
+  [handlePlaybackError]
+  [setVolume]
+  [setSpeed]
+  [formatTime]
+}
+
+[selectSongButton] --> [validateSelectedFiles]
+[selectFolderButton] --> [validateSelectedFiles]
+[validateSelectedFiles] --> [startPlayingAfterFirstSongLoad]
+[startPlayingAfterFirstSongLoad] --> [playSelectedTrack]
+
+[playSelectedTrack] --> [updateAudioSource]
+[playSelectedTrack] --> [playAudio]
+[updateCurrentTrack] --> [updateAudioSource]
+[updateCurrentTrack] --> [playAudio]
+
+[updateAudioSource] --> [cleanCurrentAudioURL]
+[playAudio] --> [audioPlaying]
+[playAudio] --> [handlePlaybackError]
+[handlePlaybackError] --> [stopAudio]
+
+[stopButton] --> [stopAudio]
+[playPauseButton] --> [playAudio]
+[playPauseButton] --> [stopAudio]
+[backwardButton] --> [updateCurrentTrack]
+[forwardButton] --> [updateCurrentTrack]
+
+[increaseVolumeButton] --> [setVolume]
+[decreaseVolumeButton] --> [setVolume]
+[increaseSpeedButton] --> [setSpeed]
+[decreaseSpeedButton] --> [setSpeed]
+
+[cleanCurrentPlaylist] --> [stopAudio]
+[cleanCurrentPlaylist] --> [cleanCurrentAudioURL]
+@enduml
