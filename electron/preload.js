@@ -39,8 +39,8 @@ contextBridge.exposeInMainWorld("settings", {
     showSettings: () => {ipcRenderer.send("settings:show")},
     updateThemeColor: (themeColor, themeIndex) => {ipcRenderer.send("settings:updateThemeColor", themeColor, themeIndex)},
     onThemeColorUpdate: (callback) => {
-        ipcRenderer.on("window:updateThemeColor", (_event, themeColor) => {
-            callback(themeColor);
+        ipcRenderer.on("window:updateThemeColor", (_event, themeIndex) => {
+            callback(themeIndex);
         });
     },
     getCurrentThemeIndex: () => ipcRenderer.invoke("settings:getCurrentThemeIndex")
