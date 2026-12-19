@@ -5,10 +5,20 @@ const { registerSettingsIpcHandlers } = require('./ipcHandlers/settings');
 const { registerWindowIpcHandlers } = require('./ipcHandlers/window');
 const { registerErrorIpcHandlers } = require('./ipcHandlers/error');
 const { registerPlaylistIpcHandlers } = require('./ipcHandlers/playlist');
-const { setPlaylistsPath } = require('./configuration/playlist-state');
+const { setCurrentThemeIndex } = require('./configuration/theme-state');
+const { applyWindowTheme } = require('./renderers/apply-window-theme');
+
+const {
+    getConfigPath,
+    setConfigPath
+} = require('./configuration/config-state');
+
+const { 
+    setPlaylistsPath,
+    getPlaylistsPath
+ } = require('./configuration/playlist-state');
 
 let mainWindow;
-let configPath;
 
 function createMainWindow() {
     mainWindow = new BrowserWindow({
@@ -23,6 +33,8 @@ function createMainWindow() {
             contextIsolation: true,
         },
     });
+
+    applyWindowTheme(mainWindow);
 
 
     // Impedir zoom usando as teclas de atalho (Ctrl +, Ctrl -)
@@ -51,11 +63,11 @@ async function loadConfig() {
     };
 
     try {
-        const configContent = await fs.readFile(configPath, "utf-8");
+        const configContent = await fs.readFile(getConfigPath(), "utf-8");
         return JSON.parse(configContent);
     } catch {
         await fs.writeFile(
-            configPath,
+            getConfigPath(),
             JSON.stringify(defaultConfig, null, 4),
             "utf-8"
         );
@@ -68,12 +80,15 @@ app.commandLine.appendSwitch('enable-logging');
 
 app.whenReady().then(async () => {
     const userDataPath = app.getPath('userData');
-    const playlistsPath = path.join(userDataPath, 'playlists');
-    setPlaylistsPath(playlistsPath);
 
+    setPlaylistsPath(path.join(userDataPath, 'playlists'));
+    setConfigPath(path.join(userDataPath, 'config.json'));
 
-    await fs.mkdir(playlistsPath, { recursive: true });
-    console.log("Playlists directory:", playlistsPath);
+    const config = await loadConfig();
+    setCurrentThemeIndex(config.themeIndex);
+
+    await fs.mkdir(getPlaylistsPath(), { recursive: true });
+    console.log("Playlists directory:", getPlaylistsPath());
 
 
     createMainWindow();
