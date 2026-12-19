@@ -1,12 +1,15 @@
 .title-bar-section {
+    justify-content: space-between;
+    align-items: center;
     display: flex;
     height: 40px;
     -webkit-app-region: drag;
 }
 
 .title-bar-name {
-    flex-basis: 50%;
-    padding-top: 8px;
+    white-space: nowrap;     /* Prevents text from wrapping to a second line */
+    overflow: hidden;        /* Hides text that runs out of room */
+    text-overflow: ellipsis; /*...*/
 }
 
 .title-bar-section button {
@@ -17,9 +20,7 @@
 title bar buttons container 
 */
 .title-bar-buttons {
-    flex-basis: 50%;
     text-align: right;
-    padding-top: 4px;
     padding-right: 4px;
 }
 
