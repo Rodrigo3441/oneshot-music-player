@@ -19,6 +19,21 @@
     gap: 20px;
 }
 
+#error-image-container {
+    content: "";
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    background-color: var(--theme-color);
+    mask-image: url("../../assets/images/error/error.png");
+    mask-repeat: no-repeat;
+    mask-position: center;
+}
+
+#error-message-container {
+    text-align: justify;
+}
+
 .okay-button-container {
     position: absolute;
     bottom: 10px;
@@ -26,12 +41,3 @@
     text-align: right;
 }
 
-#error-image-container {
-    content: "";
-    width: 28px;
-    height: 28px;
-    background-color: var(--theme-color);
-    mask-image: url("../../assets/images/error/error.png");
-    mask-repeat: no-repeat;
-    mask-position: center;
-}
