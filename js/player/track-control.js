@@ -2,37 +2,34 @@ import {
     volumeCurrentLabel,
     volumeRangeElement,
     updateVolumeElements
-} from "./playback-volume.js";
+} from "./style-elements/playback-volume.js";
 
 import {
     speedCurrentLabel,
     speedRangeElement,
     updateSpeedElements
-} from "./playback-speed.js"
+} from "./style-elements/playback-speed.js"
 
 import {
     currentTrackTimeText,
     totalTrackTime,
     progressbarRangeElement,
     updateProgressbarElements
-} from "./playback-progressbar.js"
+} from "./style-elements/playback-progressbar.js"
 
 import {
     renderActivePlaylist
 } from "../playlist/render.js";
 
+import {
+    changeSpritesToPlayingAudio,
+    changeSpritesToStoppedAudio 
+} from "./style-elements/playback-sprites.js";
+
 import { getFileType } from "./helpers.js"
 import { showError } from "../error-handler.js";
 
 import { saveCurrentPlaylist } from "../playlist/export.js";
-
-// buttons that need to be updated
-export const playPauseButtonElement = document.getElementById("play-button");
-
-// Sprite elements
-const lampImageElement = document.getElementById("lamp-image");
-const gramophoneImageElement = document.getElementById("gramophone-image");
-const nikoImageElement = document.getElementById("niko-image");
 
 // Repeat button label
 const repeatLabelElement = document.getElementById("repeat-label");
@@ -99,7 +96,8 @@ audio.addEventListener("ended", () => {
         audio.currentTime = 0;
         playAudio(false);
     } else if (currentTrackIndex === currentPlaylist.length - 1) {
-        stopAudio();
+        audio.pause();
+        changeSpritesToStoppedAudio();
     } else {
         currentTrackIndex++;
         renderActivePlaylist(currentPlaylist, currentTrackIndex);
@@ -116,9 +114,8 @@ function handlePlaybackError(error) {
 
     playbackErrorHandled = true;
 
-    // console.error("Playback failed:", error);
-
-    stopAudio();
+    audio.pause();
+    changeSpritesToStoppedAudio();
 
     showError(
         "Playback Error",
@@ -148,29 +145,6 @@ function cleanCurrentAudioURL() {
     }
 }
 
-// change the sprites when the audio is playing
-function audioPlaying() {
-    lampImageElement.src = "assets/images/music-player/lamp-on.gif";
-    gramophoneImageElement.src = "assets/images/music-player/gramophone-on.gif";
-
-    const nikoPossibleElements = [
-        "assets/images/music-player/niko1-on.gif",
-        "assets/images/music-player/niko2-on.gif",
-        "assets/images/music-player/niko3-on.gif"
-    ];
-
-    nikoImageElement.src = nikoPossibleElements[Math.floor(Math.random() * nikoPossibleElements.length)];
-    playPauseButtonElement.style.maskImage = 'url("assets/images/buttons/action-buttons/pause.png")'
-}
-
-function stopAudio() {
-    audio.pause();
-    lampImageElement.src = "assets/images/music-player/lamp-off.gif";
-    gramophoneImageElement.src = "assets/images/music-player/gramophone-off.gif";
-    nikoImageElement.src = "assets/images/music-player/niko-off.gif"
-    playPauseButtonElement.style.maskImage = 'url("assets/images/buttons/action-buttons/play.png")'
-}
-
 function updateAudioSource(selectedTrack) {
     cleanCurrentAudioURL();
 
@@ -185,7 +159,7 @@ function playAudio(updateSprites = true) {
             playbackErrorHandled = false;
 
             if (updateSprites) {
-                audioPlaying();
+                changeSpritesToPlayingAudio();
             }
         })
         .catch(error => {
@@ -320,7 +294,8 @@ export function repeatButton() {
 
 export function stopButton() {
     audio.currentTime = 0;
-    stopAudio();
+    audio.pause();
+    changeSpritesToStoppedAudio();
 }
 
 export function playPauseButton() {
@@ -331,7 +306,8 @@ export function playPauseButton() {
     if (audio.paused) {
         playAudio();
     } else {
-        stopAudio();
+        audio.pause();
+        changeSpritesToStoppedAudio();
     }
 }
 
@@ -442,7 +418,8 @@ export function cleanCurrentPlaylist() {
         return;
     }
 
-    stopAudio();
+    audio.pause();
+    changeSpritesToStoppedAudio();
     audio.removeAttribute("src");
     audio.load();
 

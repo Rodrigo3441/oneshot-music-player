@@ -19,7 +19,7 @@ import {
 // buttons
 import {
     playPauseButtonElement
-} from "../player/track-control.js";
+} from "../player/style-elements/playback-sprites.js";
 
 import {
   playlistButtonElement,
