@@ -18,21 +18,41 @@ import {
 } from "./style-elements/playback-progressbar.js"
 
 import {
-    renderActivePlaylist
-} from "../playlist/render.js";
-
-import {
     changeSpritesToPlayingAudio,
     changeSpritesToStoppedAudio 
 } from "./style-elements/playback-sprites.js";
 
+import {
+    changeRepeatButtonLabelToOff,
+    changeRepeatButtonLabelToOn
+} from "./style-elements/playback-repeat-button.js";
+
+import { 
+    handleEmptyPlaylistSavingError,
+    handlePlaybackError,
+    handleUnsupportedFilesError
+ } from "../exceptions/player-exceptions.js";
+
+import {
+    getPlaylist,
+    setPlaylist,
+    getPlaylistLength,
+    appendNewTrackIntoPlaylist,
+    getCurrentTrack,
+    getCurrentTrackIndex,
+    setCurrentTrackIndex,
+    increaseCurrentTrackIndex,
+    decreaseCurrentTrackIndex,
+    getCurrentSpeed,
+    setCurrentSpeed,
+    getCurrentTrackName,
+    setCanRepeatCurrentTrack,
+    canRepeatCurrentTrack
+} from "./playlist-state.js";
+
 import { getFileType } from "./helpers.js"
-import { showError } from "../error-handler.js";
-
+import { renderActivePlaylist } from "../playlist/render.js";
 import { saveCurrentPlaylist } from "../playlist/export.js";
-
-// Repeat button label
-const repeatLabelElement = document.getElementById("repeat-label");
 
 // Current track information
 const trackNameElement = document.getElementById("track-name");
@@ -42,16 +62,8 @@ const musicVolumeNumberElement = document.getElementById("music-volume-number");
 // Drag and drop area
 const activePlaylistContainer = document.getElementById("active-playlist-scroll-container");
 
-
 const audio = new Audio();
 audio.preservesPitch = false;
-
-export let currentPlaylist = [];
-let currentTrackName = null;
-let currentTrackIndex = -1;
-let currentSpeed = 1;
-
-let canRepeatCurrentSong = false;
 
 let currentAudioURL = null;
 
@@ -69,7 +81,7 @@ audio.addEventListener("timeupdate", () => {
 })
 
 audio.addEventListener("error", () => {
-    handlePlaybackError(audio.error);
+    playbackError(audio.error);
 });
 
 volumeRangeElement.addEventListener("input", () => {
@@ -92,16 +104,16 @@ progressbarRangeElement.addEventListener("input", () => {
 });
 
 audio.addEventListener("ended", () => {
-    if (canRepeatCurrentSong) {
+    if (canRepeatCurrentTrack()) {
         audio.currentTime = 0;
         playAudio(false);
-    } else if (currentTrackIndex === currentPlaylist.length - 1) {
+    } else if (getCurrentTrackIndex() === getPlaylistLength() - 1) {
         audio.pause();
         changeSpritesToStoppedAudio();
     } else {
-        currentTrackIndex++;
-        renderActivePlaylist(currentPlaylist, currentTrackIndex);
-        updateCurrentTrack(currentPlaylist[currentTrackIndex], false);
+        increaseCurrentTrackIndex();
+        renderActivePlaylist(getPlaylist(), getCurrentTrackIndex());
+        updateCurrentTrack(getCurrentTrack(), false);
     }
 })
 
@@ -109,7 +121,7 @@ activePlaylistContainer.addEventListener("dragover", (event) => {
     event.preventDefault();
 });
 
-function handlePlaybackError(error) {
+function playbackError(error) {
     if (playbackErrorHandled) return;
 
     playbackErrorHandled = true;
@@ -117,10 +129,7 @@ function handlePlaybackError(error) {
     audio.pause();
     changeSpritesToStoppedAudio();
 
-    showError(
-        "Playback Error",
-        "The selected file could not be loaded or played."
-    );
+    handlePlaybackError();
 }
 
 function formatTime(time) {
@@ -150,7 +159,7 @@ function updateAudioSource(selectedTrack) {
 
     currentAudioURL = URL.createObjectURL(selectedTrack);
     audio.src = currentAudioURL;
-    audio.playbackRate = currentSpeed;
+    audio.playbackRate = getCurrentSpeed();
 }
 
 function playAudio(updateSprites = true) {
@@ -163,12 +172,12 @@ function playAudio(updateSprites = true) {
             }
         })
         .catch(error => {
-            handlePlaybackError(error);
+            playbackError(error);
         });
 }
 
 function playSelectedTrack() {
-    const selectedTrack = currentPlaylist[currentTrackIndex];
+    const selectedTrack = getCurrentTrack();
 
     if (!selectedTrack) {
         return;
@@ -193,17 +202,16 @@ function setVolume(newVolume) {
 }
 
 function setSpeed(newSpeed) {
-    currentSpeed = newSpeed / 100;
-    audio.playbackRate = currentSpeed;
+    setCurrentSpeed(newSpeed / 100);
+    audio.playbackRate = getCurrentSpeed();
     updateSpeedElements(newSpeed);
 }
 
 function startPlayingAfterFirstSongLoad() {
-    if (currentTrackIndex === -1 && currentPlaylist.length > 0) {
-        currentTrackIndex = 0;
-        renderActivePlaylist(currentPlaylist, currentTrackIndex);
-        currentTrackName = currentPlaylist[currentTrackIndex].name;
-        trackNameElement.textContent = currentTrackName;
+    if (getCurrentTrackIndex() === -1 && getPlaylistLength() > 0) {
+        setCurrentTrackIndex(0);
+        renderActivePlaylist(getPlaylist(), getCurrentTrackIndex());
+        trackNameElement.textContent = getCurrentTrackName();
 
         playSelectedTrack();
     }
@@ -214,10 +222,7 @@ function validateSelectedFiles(files) {
     const rejectedFiles = files.length - supportedFiles.length;
 
     if (rejectedFiles > 0) {
-        showError(
-            "Unsupported Files",
-            `${rejectedFiles} unsupported file(s) were rejected.`
-        );
+        handleUnsupportedFilesError(rejectedFiles);
     }
 
     return supportedFiles;
@@ -234,9 +239,9 @@ export function selectSongButton() {
         const selectedFiles = Array.from(fileInput.files);
         const supportedFiles = validateSelectedFiles(selectedFiles);
 
-        currentPlaylist.push(...supportedFiles);
+        appendNewTrackIntoPlaylist(supportedFiles)
 
-        renderActivePlaylist(currentPlaylist, currentTrackIndex);
+        renderActivePlaylist(getPlaylist(), getCurrentTrackIndex());
 
         startPlayingAfterFirstSongLoad();
     });
@@ -255,9 +260,9 @@ export function selectFolderButton() {
         const selectedFiles = Array.from(folderInput.files);
         const supportedFiles = validateSelectedFiles(selectedFiles);
 
-        currentPlaylist.push(...supportedFiles);
+        appendNewTrackIntoPlaylist(supportedFiles)
 
-        renderActivePlaylist(currentPlaylist, currentTrackIndex);
+        renderActivePlaylist(getPlaylist(), getCurrentTrackIndex());
 
         startPlayingAfterFirstSongLoad();
     })
@@ -275,20 +280,20 @@ activePlaylistContainer.addEventListener("drop", (event) => {
         return;
     }
 
-    currentPlaylist.push(...supportedFiles);
+    appendNewTrackIntoPlaylist(supportedFiles)
 
-    renderActivePlaylist(currentPlaylist, currentTrackIndex);
+    renderActivePlaylist(getPlaylist(), getCurrentTrackIndex());
 
     startPlayingAfterFirstSongLoad();
 });
 
 export function repeatButton() {
-    if (canRepeatCurrentSong) {
-        canRepeatCurrentSong = false;
-        repeatLabelElement.src = "assets/images/buttons/action-buttons/repeat-off-label.png";
+    if (canRepeatCurrentTrack()) {
+        setCanRepeatCurrentTrack(false);
+        changeRepeatButtonLabelToOff();
     } else {
-        canRepeatCurrentSong = true;
-        repeatLabelElement.src = "assets/images/buttons/action-buttons/repeat-on-label.png";
+        setCanRepeatCurrentTrack(true);
+        changeRepeatButtonLabelToOn();
     }
 }
 
@@ -299,7 +304,7 @@ export function stopButton() {
 }
 
 export function playPauseButton() {
-    if (currentTrackName === null) {
+    if (getCurrentTrackName() === null) {
         return;
     }
 
@@ -311,19 +316,19 @@ export function playPauseButton() {
     }
 }
 
+export function rewindButton() {
+    audio.currentTime = 0;
+}
+
 export function backwardButton() {
-    if (currentPlaylist.length === 0) {
+    if (getPlaylistLength() === 0) {
         return;
     }
 
-    if (currentTrackIndex > 0) {
-        currentTrackIndex = (currentTrackIndex - 1) % currentPlaylist.length;
-    } else {
-        currentTrackIndex = (currentPlaylist.length - 1) % currentPlaylist.length;
-    }
-
-    renderActivePlaylist(currentPlaylist, currentTrackIndex);
-    const selectedTrack = currentPlaylist[currentTrackIndex];
+    decreaseCurrentTrackIndex();
+    renderActivePlaylist(getPlaylist(), getCurrentTrackIndex());
+    
+    const selectedTrack = getCurrentTrack();
 
     if (!selectedTrack) {
         return;
@@ -332,19 +337,15 @@ export function backwardButton() {
     updateCurrentTrack(selectedTrack, audio.paused);
 }
 
-export function rewindButton() {
-    audio.currentTime = 0;
-}
-
 export function forwardButton() {
-    if (currentPlaylist.length === 0) {
+    if (getPlaylistLength() === 0) {
         return;
     }
 
-    currentTrackIndex = (currentTrackIndex + 1) % currentPlaylist.length;
-    renderActivePlaylist(currentPlaylist, currentTrackIndex);
+    increaseCurrentTrackIndex();
+    renderActivePlaylist(getPlaylist(), getCurrentTrackIndex());
 
-    const selectedTrack = currentPlaylist[currentTrackIndex];
+    const selectedTrack = getCurrentTrack();
 
     if (!selectedTrack) {
         return;
@@ -382,8 +383,6 @@ export function decreaseVolumeButton() {
     volumeRangeElement.value = newVolume;
 }
 
-
-
 // Speed bar functionality
 export function increaseSpeedButton() {
     const currentSpeed = Number(speedRangeElement.value);
@@ -414,7 +413,7 @@ export function decreaseSpeedButton() {
 }
 
 export function cleanCurrentPlaylist() {
-    if (currentPlaylist.length === 0) {
+    if (getPlaylistLength() === 0) {
         return;
     }
 
@@ -424,21 +423,20 @@ export function cleanCurrentPlaylist() {
     audio.load();
 
     cleanCurrentAudioURL();
-    currentPlaylist = [];
+
+    setPlaylist([]);
+    setCurrentTrackIndex(-1);
     currentTrackIndex = -1;
-    currentTrackName = null;
+
     trackNameElement.textContent = "---";
 
     updateProgressbarElements(0);
-    renderActivePlaylist(currentPlaylist, currentTrackIndex);
+    renderActivePlaylist(getPlaylist(), getCurrentTrackIndex());
 }
 
 export function showCreatePlaylistDialog() {
-    if (currentPlaylist.length === 0) {
-        showError(
-            "Playlist Creation Error",
-            "Cannot create an empty playlist"
-        );
+    if (getPlaylistLength() === 0) {
+        handleEmptyPlaylistSavingError();
 
         return;
     }

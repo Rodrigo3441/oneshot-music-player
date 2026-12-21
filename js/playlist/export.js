@@ -1,4 +1,4 @@
-import { currentPlaylist } from "../player/track-control.js";
+import { getPlaylist } from "../player/playlist-state.js";
 
 function normalizePlaylist(playlist) {
     return playlist.map((entry) => ({
@@ -11,7 +11,7 @@ function createPlaylistFile(name) {
     const playlistData = {
         id: crypto.randomUUID(),
         name: name,
-        tracks: normalizePlaylist(currentPlaylist)
+        tracks: normalizePlaylist(getPlaylist())
     };
 
     return playlistData;
