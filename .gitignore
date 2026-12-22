@@ -14,3 +14,9 @@ yarn-debug.log*
 
 # Temp folder
 temp/
+
+#bkp files
+*.bkp
+
+#vscode settings
+.vscode/
