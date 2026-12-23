@@ -45,3 +45,8 @@ export function renderActivePlaylist(playlist, currentIndex) {
         activePlaylistTable.appendChild(row);
     });
 }
+
+export async function renderSavedPlaylists() {
+    const playlists = await window.playlistStorage.getSavedPlaylists();
+    console.log(JSON.stringify(playlists));
+}
