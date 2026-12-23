@@ -1,0 +1,52 @@
+/* Scrollbar dimensions */
+::-webkit-scrollbar {
+    width: 24px;
+    height: 24px;
+}
+
+/* Scrollbar track */
+::-webkit-scrollbar-track {
+    background: #000;
+    border-width: 0 2px 0 2px;
+    border-color: var(--theme-color);
+    border-style: solid;
+}
+
+/* Scrollbar thumb (draggable handle) */
+::-webkit-scrollbar-thumb {
+    background: var(--theme-color);
+    border-width: 2px 4px 2px 4px;
+    border-color: transparent;
+    border-style: solid;
+    background-clip: padding-box;
+}
+
+/* Scrollbar buttons */
+::-webkit-scrollbar-button:single-button {
+    display: block;
+    height: 24px;
+    background-color: var(--theme-color);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+}
+
+::-webkit-scrollbar-button:single-button:vertical:decrement {
+    background: var(--theme-color) url("../../assets/images/buttons/control/up.png");
+}
+
+::-webkit-scrollbar-button:single-button:vertical:increment {
+    background: var(--theme-color) url("../../assets/images/buttons/control/down.png");
+}
+
+/* Handle hover and active status */
+::-webkit-scrollbar-button:hover,
+::-webkit-scrollbar-thumb:hover {
+    box-shadow: inset 0 0 0 24px rgba(0,0,0,0.5);
+}
+
+::-webkit-scrollbar-button:active,
+::-webkit-scrollbar-thumb:active {
+    box-shadow: inset 0 0 0 24px rgba(0,0,0,0.75);
+}
+
