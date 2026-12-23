@@ -31,6 +31,27 @@ function registerPlaylistIpcHandlers(mainWindow) {
 
         await fs.writeFile(filePath, jsonContent, "utf-8");
     });
+
+    ipcMain.handle("playlist:get-saved-playlists", async () => {
+        const files = await fs.readdir(getPlaylistsPath());
+
+        const playlists = [];
+
+        for (const file of files) {
+            if (!file.endsWith(".json")) continue;
+
+            const filePath = path.join(getPlaylistsPath(), file);
+
+            const content = await fs.readFile(filePath, "utf-8");
+            const playlist = JSON.parse(content);
+            playlists.push({
+                id: playlist.id,
+                name: playlist.name
+            });
+        }
+
+        return playlists;
+    });
 }
 
 module.exports = { registerPlaylistIpcHandlers };

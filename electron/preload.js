@@ -30,7 +30,8 @@ contextBridge.exposeInMainWorld("playlistStorage", {
         ipcRenderer.on("playlist:name-received", (_event, name) => {
             callback(name);
         });
-    }
+    },
+    getSavedPlaylists: () => ipcRenderer.invoke("playlist:get-saved-playlists"),
 })
 
 // Settings management: open the settings window, update the selected theme
